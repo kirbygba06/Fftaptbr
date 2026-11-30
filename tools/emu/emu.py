@@ -20,7 +20,7 @@ def start(rom_path, sav_path=None):
                       '-C', 'videoSync=1', '-C', 'fpsTarget=60', os.path.join(WORK, 'game.gba')],
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env, cwd=WORK)
     time.sleep(7)
-    sys.path.insert(0, MGBA_DIR)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     os.environ['DISPLAY'] = DISPLAY
     global keys
     import importlib; keys = importlib.import_module('keys'); importlib.reload(keys); keys.focus()
