@@ -1,0 +1,28 @@
+{
+ "origem": {
+  "tamanho": 16777216,
+  "crc32": "BB37C277"
+ },
+ "resultado": {
+  "tamanho": 33554432,
+  "crc32": "FC625D1B"
+ },
+ "bps": {
+  "arquivo": "FFTA_ptBR_v3_32MB.bps",
+  "tamanho": 1305625
+ },
+ "modulos": [
+  "afinidades",
+  "requisitos",
+  "habilidades",
+  "classes",
+  "itens"
+ ],
+ "fase0": [
+  "habilidades: 347 registros -> 0x1000000 (capacidade 1024), 17 ponteiros",
+  "classes: 116 registros -> 0x1008000 (capacidade 256), 8 ponteiros",
+  "listas por raça: 24 listas -> 0x100C000 (512 registros cada)"
+ ],
+ "mudancas": 70,
+ "validacao": "ok"
+}

@@ -27,7 +27,7 @@ STATS = dict(use=collections.Counter(), acts=collections.Counter(), att=collecti
 def reset_stats():
     for k in STATS: STATS[k].clear()
 class Ab:
-    __slots__ = ('harm', 'name', 'basis', 'power', 'mp', 'rng', 'area', 'eff', 'ap', 'type', 'cls', 'ranged_w')
+    __slots__ = ('harm', 'name', 'basis', 'power', 'mp', 'rng', 'area', 'eff', 'ap', 'type', 'cls', 'ranged_w', 'elem')
 def parse_effect(s):
     parts = [p.strip() for p in s.split(',', 2)]
     if len(parts) < 3: return None
@@ -63,6 +63,8 @@ def parse_effect(s):
     if m:
         names = [n.strip() for n in m.group(1).split('/')]; e.update(kind='status', names=names); return e
     return e
+ELEM_EN = {'Fire': 'Fogo', 'Wind': 'Vento', 'Earth': 'Terra', 'Water': 'Água', 'Ice': 'Gelo', 'Lightning': 'Raio', 'Holy': 'Sagrado', 'Dark': 'Trevas'}
+AFF = {}    # Fase 2 (D1): ID da classe -> {elemento: multiplicador} (fraco 1.5, metade 0.5; medido no mGBA). Vazio = desligado
 def build_catalog():
     cat = {}
     for g in GUIDE:
@@ -71,7 +73,7 @@ def build_catalog():
         if m: a.power = int(m.group(1)); a.basis = 'M' if m.group(2) == 'MPow' else 'W'
         elif pw.startswith('As Weapon'): a.basis = 'W'; a.power = None
         a.mp = int(g['mp']) if g['mp'].isdigit() else 0
-        a.rng = g['range']; a.area = g['area']; a.eff = [x for x in (parse_effect(e) for e in g['effects']) if x and x['tgt'] not in ('Undead', 'Monster', 'Animal', 'Dragon', 'Gadget', 'EqpSword')]; cat.setdefault(norm(a.name), a)
+        a.elem = ELEM_EN.get(g['elem']); a.rng = g['range']; a.area = g['area']; a.eff = [x for x in (parse_effect(e) for e in g['effects']) if x and x['tgt'] not in ('Undead', 'Monster', 'Animal', 'Dragon', 'Gadget', 'EqpSword')]; cat.setdefault(norm(a.name), a)
     return cat
 CAT = build_catalog()
 DISABLE = set()
@@ -84,7 +86,7 @@ def kit_for(cls_name, cap):
         if k['type'] == 'A' and norm(k['name']) in CAT and k['name'] not in DISABLE: A.append(CAT[norm(k['name'])])
         elif k['type'] == 'S': Sup.append(k['name'])
     return A, Sup
-FIGHT = Ab(); FIGHT.name = 'Fight'; FIGHT.basis = 'W'; FIGHT.power = None; FIGHT.mp = 0; FIGHT.rng = 'As Weapon'; FIGHT.area = 'One Unit'; FIGHT.eff = [dict(hit='AType', tgt='Enemy', dep=False, kind='dmg', m=1.0)]
+FIGHT = Ab(); FIGHT.elem = None; FIGHT.name = 'Fight'; FIGHT.basis = 'W'; FIGHT.power = None; FIGHT.mp = 0; FIGHT.rng = 'As Weapon'; FIGHT.area = 'One Unit'; FIGHT.eff = [dict(hit='AType', tgt='Enemy', dep=False, kind='dmg', m=1.0)]
 def cap_for(level): return 100 if level <= 12 else 200 if level <= 25 else 300 if level <= 45 else 999
 # ---------- unidade ----------
 SUPPORT_PRIO = ['Double Sword', 'Doublecast', 'Weapon Atk+', 'Magic Pow+', 'Doublehand', 'Turbo MP', 'Concentrate', 'Weapon Def+', 'Half MP', 'Immunity']
@@ -95,6 +97,7 @@ def mk(j, level, g, abil, cfg=None, scenario_mp=None):
              dfn=L(j['dfn'], j['g_def']), pw=L(j['pow'], j['g_pow']), rs=L(j['res'], j['g_res']), eva=j['eva'] + (0 if rob else g['phys_eva'][t]), mov=j['mov'], sres=j['sres'] or 50)
     u['wep'] = g['wep'][t] * (0.8 if rob else 1.0); u['dfn'] += g['mage_def'][t] if rob else g['phys_def'][t]; u['rs'] += g['mage_res'][t] if rob else g['phys_res'][t]; u['pw'] += g['rod_pow'][t] if rob else 0
     u['imm'] = random.random() < P['IMM'].get(level, 0.25 if level > 25 else 0.10 if level > 12 else 0.0)
+    u['aff'] = AFF.get(j['id'], {})
     u['maxhp'] = u['hp']; u['mp0'] = u['mp']; u['cnt'] = 0; u['st'] = {}; u['wr'] = RANGE_W.get(j['name'], 1)
     if P.get('PROG') == 2:
         import progression
@@ -149,7 +152,8 @@ def base_dmg(u, t, a, e):
     p = power_of(u, a, phys)
     att = attv(u, phys)
     if a.mp > 0 and u['s'] == 'Turbo MP': att *= 332 / 256
-    return max(1.0, att - defv(t, phys) / 2) * p / 100 * e.get('m', 1.0) * u.get('dmgmult', 1.0)
+    _el = getattr(a, 'elem', None); el = t.get('aff', {}).get(_el, 1.0) if e.get('kind') == 'dmg' and _el else 1.0
+    return max(1.0, att - defv(t, phys) / 2) * p / 100 * e.get('m', 1.0) * u.get('dmgmult', 1.0) * el
 def hit_a(u, t, rng):
     if has(t, 'Stop') or has(t, 'Sleep') or has(t, 'Petrify'): return 1.0
     ev = max(0, min(100, t['eva'])); f = rng.random(); fp = P['FACE']
