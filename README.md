@@ -113,3 +113,8 @@ bancos só têm entradas vazias. Formato dos arquivos: `banco[índice] texto`, `
   "DAYS", "Engage?", "Mission: / Engage with:", "MISSION CLEARED", "RANK", "Suspended", "ATTENTION", rótulos do status
   (Move, Jump, Evade, Weapon Atk, Magic Pow, Speed, Action, Support, Combo, Lv, Exp) e botões (START, ITEM LIST, CHANGE, SORT).
   Visão geral: `reference/graficos_ingles/blocos_lz_ingles.png`. Há ainda contêineres `41 37` (formato não decodificado).
+
+### Expansão para 32 MB (`expansao/`, `tools/expand32.py`, `tools/bps.py`, `tools/make_bps.py`, `tools/emu/`)
+Fase 0 do plano de expansão: patch BPS único (tradução + rebalance v1 + v2) numa ROM de 32 MB, com habilidades, classes e listas de
+habilidade por raça movidas para `0x1000000+`. A verificação usa um validador estático, uma ROM envenenada e uma bateria de regressão no mGBA.
+Detalhes e resultados: `expansao/README.md`. Gráfico em inglês encontrado no teste: o texto da abertura ("It was a day like any other...").
