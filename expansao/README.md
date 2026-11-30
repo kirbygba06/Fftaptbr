@@ -1,6 +1,6 @@
 # Expansão para 32 MB (Fase 0)
 
-> **Versão mais nova: `FFTA_ptBR_v3_32MB.bps` (Fase 2).** Mesma ROM de origem, mesmo jeito de aplicar. Detalhes em `fase2/README.md`, mudanças para o jogador em `fase2/NOTAS_FASE2.md`.
+> **Versão mais nova: `FFTA_ptBR_v4_32MB.bps` (Fase 3, classes novas).** Mesma ROM de origem, mesmo jeito de aplicar. Detalhes em `fase3/README.md`; para o jogador, `fase3/NOTAS_FASE3.md` (classes novas) e `fase2/NOTAS_FASE2.md` (afinidades, habilidades e itens). `FFTA_ptBR_v4_32MB_com_erudito.bps` inclui o Erudito, que tira o Ilusionista do jogo.
 
 `FFTA_ptBR_v2_32MB.bps` é um patch único com a tradução PT-BR, o rebalance v1 e o v2, numa ROM expandida para 32 MB. As tabelas que vão crescer já estão na área nova. O jogo é o mesmo do v2: a Fase 0 só prepara o terreno.
 

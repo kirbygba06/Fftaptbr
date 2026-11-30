@@ -49,7 +49,12 @@ def get_string(rom, bank, o, ends, idx):
     if hdr & 2:
         out, _ = decompress(rom, p + 2)
         return hdr, out, True
-    return hdr, bytes(rom[p + 2:bank + ends[idx]]), False
+    body = bytes(rom[p + 2:bank + ends[idx]])
+    if bank == 0x540368 and idx == len(o) - 1:   # última entrada (usada pela Fase 3): o fim calculado invade o banco seguinte; corta no 00
+        i = 0
+        while i + 1 < len(body) and body[i] != 0: i += 2
+        body = body[:i]
+    return hdr, body, False
 
 
 def decode_text(body, code01):
@@ -139,6 +144,9 @@ def build(rom, code01):
     from dialogue_misc import MISC
     from dialogue_classdesc import CD
     MISC[0x540368] = {**MISC[0x540368], **CD}
+    if os.environ.get('FFTA_F3'):   # Fase 3: descrições das classes novas e requisitos corrigidos (gerado por tools/make_fase3.py)
+        from f3_text import CDESC as _F3D
+        MISC[0x540368] = {**MISC[0x540368], **_F3D}
     for bk, tb in MISC.items():
         plan[bk] = auto_effects(rom, code01, bk, table=tb)
         assert len(plan[bk]) == len(tb), '%X: %s' % (bk, sorted(set(tb) - set(plan[bk])))

@@ -1,6 +1,6 @@
 # FFTA PT-BR: notas do patch (Rebalance v2)
 
-> As mudanças da Fase 2 (v3: afinidades elementais, habilidades novas, itens à venda) estão em `expansao/fase2/NOTAS_FASE2.md`.
+> As mudanças da Fase 2 (v3: afinidades elementais, habilidades novas, itens à venda) estão em `expansao/fase2/NOTAS_FASE2.md`; as da Fase 3 (v4: classes novas), em `expansao/fase3/NOTAS_FASE3.md`.
 
 Tudo o que muda em relação ao jogo original (ROM EU "AFXP", slot inglês). Patch: `final_v2/FFTA_ptBR_rebalance_v2.ips`, que inclui a tradução PT-BR. Aplique sobre a ROM limpa e comece um save novo. Gerado automaticamente a partir das tabelas de antes/depois (`final_v1/csv`, `final_v2/csv`).
 

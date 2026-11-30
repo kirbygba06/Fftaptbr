@@ -330,6 +330,9 @@ if os.environ.get('FFTA_V2'):     # Rebalance v2: nomes das habilidades novas (g
 CLASSES.update(NAMES2)
 from safe_names import SAFE
 CLASSES.update(SAFE)
+if os.environ.get('FFTA_F3'):     # Fase 3: nomes das classes novas (gerado por tools/make_fase3.py)
+    from f3_text import NAMES as _F3N
+    CLASSES.update(_F3N)
 
 
 # ---------- IPS ----------

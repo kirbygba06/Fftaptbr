@@ -1,0 +1,126 @@
+modulo,alvo,campo,antes,depois,nota,registro
+afinidades,classe 1,+0x12,normal em tudo,"teme Água, resiste Raio",,
+afinidades,classe 2,+0x12,normal em tudo,"teme Trevas, resiste Sagrado",,
+afinidades,classe 3,+0x12,normal em tudo,"teme Gelo, resiste Fogo",,
+afinidades,classe 4,+0x12,normal em tudo,"teme Vento, resiste Gelo",,
+afinidades,classe 5,+0x12,normal em tudo,"teme Raio, resiste Água",,
+afinidades,classe 6,+0x12,normal em tudo,"teme Trevas, resiste Sagrado",,
+afinidades,classe 7,+0x12,normal em tudo,"teme Sagrado, resiste Trevas",,
+afinidades,classe 9,+0x12,normal em tudo,"teme Gelo, resiste Água",,
+afinidades,classe 10,+0x12,normal em tudo,"teme Fogo, resiste Vento",,
+afinidades,classe 11,+0x12,normal em tudo,"teme Gelo, resiste Terra",,
+afinidades,classe 12,+0x12,normal em tudo,"teme Gelo, resiste Fogo",,
+afinidades,classe 13,+0x12,normal em tudo,"teme Raio, resiste Fogo",,
+afinidades,classe 14,+0x12,normal em tudo,"teme Vento, resiste Terra",,
+afinidades,classe 15,+0x12,normal em tudo,"teme Água, resiste Fogo",,
+afinidades,classe 16,+0x12,normal em tudo,"teme Raio, resiste Terra",,
+afinidades,classe 17,+0x12,normal em tudo,"teme Trevas, resiste Sagrado",,
+afinidades,classe 18,+0x12,normal em tudo,"teme Gelo, resiste Raio",,
+afinidades,classe 19,+0x12,normal em tudo,"teme Trevas, resiste Sagrado",,
+afinidades,classe 20,+0x12,normal em tudo,"teme Sagrado, resiste Trevas",,
+afinidades,classe 21,+0x12,normal em tudo,"teme Raio, resiste Gelo",,
+afinidades,classe 23,+0x12,normal em tudo,"teme Fogo, resiste Água",,
+afinidades,classe 24,+0x12,normal em tudo,"teme Vento, resiste Terra",,
+afinidades,classe 25,+0x12,normal em tudo,"teme Vento, resiste Trevas",,
+afinidades,classe 26,+0x12,normal em tudo,"teme Vento, resiste Raio",,
+afinidades,classe 27,+0x12,normal em tudo,"teme Vento, resiste Fogo",,
+afinidades,classe 28,+0x12,normal em tudo,"teme Raio, resiste Terra",,
+afinidades,classe 29,+0x12,normal em tudo,"teme Gelo, resiste Fogo",,
+afinidades,classe 31,+0x12,normal em tudo,"teme Raio, resiste Sagrado",,
+afinidades,classe 33,+0x12,normal em tudo,"teme Sagrado, resiste Trevas",,
+afinidades,classe 34,+0x12,normal em tudo,"teme Água, resiste Fogo",,
+afinidades,classe 35,+0x12,normal em tudo,"teme Água, resiste Terra",,
+afinidades,classe 36,+0x12,normal em tudo,"teme Raio, resiste Gelo",,
+afinidades,classe 37,+0x12,normal em tudo,"teme Água, resiste Fogo",,
+afinidades,classe 38,+0x12,normal em tudo,"teme Vento, resiste Gelo",,
+afinidades,classe 39,+0x12,normal em tudo,"teme Vento, resiste Terra",,
+afinidades,classe 40,+0x12,normal em tudo,"teme Água, resiste Raio",,
+afinidades,classe 41,+0x12,normal em tudo,"teme Sagrado, resiste Trevas",,
+requisitos,classe 2,+0x30,3 02 02 00 00,20 02 01 00 00,,
+requisitos,classe 14,+0x30,4 0d 02 00 00,21 0d 01 00 00,,
+habilidades,ID 347 Quebra-Guarda,nova,Powerbreak,DMG+DISPEL,"classe 1 raça 1 pos 2; nome 767, descrição 1616",ff 02 00 14 00 01 80 80 01 01 00 00 3f 6a 01 01 20 72 14 00 89 00 ed 00 00 01 50 00
+habilidades,ID 348 Grito de Guerra,nova,Mindbreak,BOOST,"classe 1 raça 1 pos 3; nome 768, descrição 1617",00 03 00 14 0c 00 00 00 03 05 02 00 83 01 01 01 01 62 10 00 76 00 e1 00 00 01 46 00
+habilidades,ID 349 Golpe Sujo,nova,Steal: EXP,HALF+BLIND_D,"classe 4 raça 1 pos 41; classe 38 raça 5 pos 38; nome 769, descrição 1618",01 03 00 0a 00 01 80 80 01 01 00 00 c6 55 01 01 20 72 14 00 89 00 25 01 00 01 50 00
+habilidades,ID 350 Desafio,nova,Meltdown,BERSERK,"classe 14 raça 2 pos 23; nome 770, descrição 1619",02 03 00 14 08 00 00 00 03 04 02 00 4d 01 01 01 20 72 10 00 50 00 87 00 00 01 0a 00
+habilidades,ID 351 Flecha Lenta,nova,Aim: Legs,DMG+SLOW_D,"classe 10 raça 1 pos 119; nome 771, descrição 1620",03 03 00 14 00 01 80 80 01 01 00 00 3f 67 01 01 60 72 14 00 d7 00 85 00 00 01 50 00
+habilidades,ID 240 Blindshot,editada,9e 01 00 0a 04 01 80 80 01 01 00 00 3f 55 01 01 20 72 14 00 ec 00 25 01 00 01 50 00,9e 01 00 0a 04 01 80 80 01 05 02 00 3f 55 01 01 20 72 14 00 ec 00 25 01 00 01 50 00,área raio 1 (como Proteção),
+habilidades,ID 118 Ice Sword,editada,a4 01 05 14 0a 00 01 02 01 01 00 36 3f 01 01 01 20 72 16 00 73 00 ab 00 00 01 50 00,a4 01 05 14 0a 00 01 02 01 01 00 36 3f 67 01 01 20 72 16 00 39 00 ab 00 00 01 50 00,+ Lento (como o Gelo do Mago Negro),
+habilidades,ID 117 Bolt Sword,editada,1e 01 06 14 0a 00 01 02 01 01 00 36 3f 01 01 01 20 72 16 00 72 00 aa 00 00 01 50 00,1e 01 06 14 0a 00 01 02 01 01 00 36 3f 1b 01 01 20 72 16 00 36 00 aa 00 00 01 50 00,+ atraso de turno (como o Trovão),
+habilidades,ID 116 Fire Sword,editada,90 01 01 14 0a 00 01 02 01 01 00 36 3f 01 01 01 20 72 16 00 71 00 a9 00 00 01 50 00,90 01 01 14 0a 00 01 02 01 01 00 3b 3f 01 01 01 20 72 16 00 71 00 a9 00 00 01 50 00,"poder x1,10 (como o Fogo)",
+classes,classe 4,mov,4,5,,
+classes,classe 38,mov,4,5,,
+classes,classe 17,mov,3,4,,
+classes,classe 2,g_atk,94,98,,
+classes,classe 2,g_def,110,114,,
+itens,item 360,contra-jogo,e3 01 2a 04 98 3a 4c 1d 1d 00 00 07 00 00 00 00 00 04 06 04 02 00 00 00 1c 00 2a 2b 00 00 00 00,e3 01 2a 04 70 17 b8 0b 1d 00 00 07 60 00 00 00 00 04 03 04 00 00 00 00 1c 00 2a 2b 00 00 00 00,Nulo Pare e Lento; atributos reduzidos,
+itens,item 278,contra-jogo,91 01 d8 03 08 07 84 03 17 00 00 03 48 00 00 00 00 03 00 03 00 00 00 00 16 00 00 00 00 00 00 00,91 01 d8 03 08 07 84 03 17 00 00 03 68 00 00 00 00 03 00 03 00 00 00 00 16 00 34 00 00 00 00 00,Nulo Petrificar,
+itens,item 355,contra-jogo,de 01 25 04 10 27 88 13 1d 00 00 07 40 00 00 00 00 03 00 05 00 00 00 00 1c 00 33 32 00 00 00 00,de 01 25 04 70 17 b8 0b 1d 00 00 07 60 00 00 00 00 03 00 05 00 00 00 00 1c 00 33 32 00 00 00 00,"Nulo Sono e Destino, mais cedo e mais barato",
+itens,item 282,contra-jogo,95 01 dc 03 00 00 d0 07 17 00 00 03 00 00 00 00 00 04 02 0e 00 00 00 00 16 00 36 00 00 00 00 00,95 01 dc 03 a0 0f d0 07 17 00 00 03 68 00 00 00 00 04 02 0e 00 00 00 00 16 00 36 00 00 00 00 00,Nulo Silêncio,
+itens,item 141,bastão elemental,08 01 4f 03 00 00 e8 03 0b 01 01 01 03 01 8f 00 1b 00 02 00 00 00 00 00 0b 00 05 00 00 65 00 00,08 01 4f 03 70 17 b8 0b 0b 01 01 01 4b 01 8f 00 1b 00 02 00 00 00 00 00 0b 00 05 00 00 65 00 00,Realça Fogo,
+itens,item 142,bastão elemental,09 01 50 03 00 00 d0 07 0b 06 01 01 03 02 90 00 1b 00 02 00 00 00 00 00 0b 00 1e 00 00 66 00 00,09 01 50 03 70 17 b8 0b 0b 06 01 01 4b 02 90 00 1b 00 02 00 00 00 00 00 0b 00 1e 00 00 66 00 00,Realça Raio,
+itens,item 143,bastão elemental,0a 01 51 03 00 00 a0 0f 0b 05 01 01 03 00 8f 00 1b 00 02 00 00 00 00 00 0b 00 19 00 00 67 00 00,0a 01 51 03 70 17 b8 0b 0b 05 01 01 4b 00 8f 00 1b 00 02 00 00 00 00 00 0b 00 19 00 00 67 00 00,Realça Gelo,
+itens,item 6,vampírica,81 00 c8 02 00 00 e8 03 01 00 01 01 03 01 7e 00 12 00 00 00 00 00 00 00 01 00 3d 00 00 06 00 00,81 00 c8 02 a0 0f d0 07 01 00 01 01 4b 01 7e 00 12 00 00 00 00 00 00 00 01 00 3d 00 00 06 00 00,"Absorve HP (já tinha), agora à venda",
+itens,item 93,vampírica,d8 00 1f 03 00 00 f4 01 08 00 01 01 03 00 a1 00 23 00 00 00 02 00 00 00 08 00 00 00 00 3e 00 00,d8 00 1f 03 70 17 b8 0b 08 00 01 01 4b 00 a1 00 23 00 00 00 02 00 00 00 08 00 3d 00 00 3e 00 00,Absorve HP,
+itens,item 69,vampírica,c0 00 07 03 00 00 f4 01 06 00 01 02 04 00 80 00 2e 05 00 00 02 02 00 00 00 00 00 00 00 00 00 00,c0 00 07 03 00 00 f4 01 06 00 01 02 04 00 80 00 2e 05 00 00 02 02 00 00 00 00 3d 00 00 00 00 00,Absorve HP (só em missão/saque),
+itens,item 126,cajado de cura,f9 00 40 03 a0 0f d0 07 0a 00 01 01 6b 00 8d 00 17 00 00 05 00 00 00 00 0a 00 00 00 00 58 00 00,f9 00 40 03 a0 0f d0 07 0a 00 01 01 6b 00 8d 00 17 00 00 05 00 00 00 00 0a 00 3f 00 00 58 00 00,O golpe cura o alvo,
+itens,item 327,afinidade,c2 01 09 04 00 00 e8 03 1a 01 00 04 00 00 00 00 00 18 00 21 00 00 00 00 19 00 01 00 00 00 00 00,c2 01 09 04 88 13 c4 09 1a 01 00 04 48 00 00 00 00 18 00 21 00 00 00 00 19 00 01 18 00 00 00 00,"Absorve Fogo, fraco a Gelo",
+itens,item 329,afinidade,c4 01 0b 04 00 00 e8 03 1a 05 00 04 00 00 00 00 00 18 00 21 00 00 00 00 19 00 15 00 00 00 00 00,c4 01 0b 04 88 13 c4 09 1a 05 00 04 48 00 00 00 00 18 00 21 00 00 00 00 19 00 15 04 00 00 00 00,"Absorve Gelo, fraco a Fogo",
+itens,item 328,afinidade,c3 01 0a 04 00 00 e8 03 1a 06 00 04 00 00 00 00 00 18 00 21 00 00 00 00 19 00 1a 00 00 00 00 00,c3 01 0a 04 88 13 c4 09 1a 06 00 04 48 00 00 00 00 18 00 21 00 00 00 00 19 00 1a 13 00 00 00 00,"Absorve Raio, fraco a Água",
+itens,item 345,mobilidade,d4 01 1b 04 00 00 94 11 1b 00 00 05 00 00 00 00 00 03 00 00 02 00 00 00 1a 00 00 00 00 dc 00 00,d4 01 1b 04 40 1f a0 0f 1b 00 00 05 48 00 00 00 00 03 00 00 02 00 00 00 1a 00 00 00 00 dc 00 00,"Velocidade +2, agora à venda",
+itens,item 344,mobilidade,d3 01 1a 04 00 00 a0 0f 1b 00 00 05 00 00 00 00 00 03 00 00 00 00 00 02 1a 00 00 00 00 00 00 00,d3 01 1a 04 88 13 c4 09 1b 00 00 05 48 00 00 00 00 03 00 00 00 00 00 02 1a 00 00 00 00 00 00 00,"Salto +2, agora à venda",
+fase3,classe 8,requisito,13,22 02 02 08 02,Cav. Negro,
+fase3,ID 352 Golpe Sombrio,habilidade de Cav. Negro,pos 81 (antes ID 43),DMGCAP+DRAIN,"nome 772, descrição 1622",04 03 08 0a 00 01 80 80 01 01 00 00 40 18 01 01 20 72 14 00 7a 00 84 00 00 01 50 00
+fase3,ID 353 Sacrifício,habilidade de Cav. Negro,pos 82 (antes ID 44),D200+RECOIL,"nome 773, descrição 1623",05 03 00 0a 00 01 80 80 01 01 00 00 c5 15 01 01 20 72 14 00 52 00 84 00 00 01 50 00
+fase3,ID 354 Aura Negra,habilidade de Cav. Negro,pos 83 (antes ID 45),DMG+BLIND_D,"nome 774, descrição 1624",06 03 08 0a 0c 00 03 00 01 05 01 1c 3f 55 01 01 21 f1 12 00 16 00 4a 00 00 01 32 00
+fase3,ID 355 Lâmina Maldita,habilidade de Cav. Negro,pos 84 (antes ID 46),DMG+DOOM_D,"nome 775, descrição 1625",07 03 00 1e 08 01 80 80 01 01 00 00 3f ab 01 01 20 32 14 00 3d 01 77 01 00 01 50 00
+fase3,ID 356 Pacto Sombrio,habilidade de Cav. Negro,pos 85 (antes ID 47),BOOST+SPDDOWN_SELF,"nome 776, descrição 1626",08 03 00 1e 00 00 00 00 01 01 00 00 83 16 01 01 01 62 10 00 60 00 93 00 00 01 0a 00
+fase3,ID 357 Terror,habilidade de Cav. Negro,pos 86 (antes ID 48),DMG+CONFUSE_D,"nome 777, descrição 1627",09 03 00 14 06 01 80 80 01 01 00 00 3f 5d 01 01 20 72 14 00 89 00 84 00 00 01 50 00
+fase3,ID 358 Golpe Brutal,habilidade de Cav. Negro,pos 87 (antes ID 49),BEAT,"nome 778, descrição 1628",0a 03 08 14 00 01 80 80 01 01 00 00 42 01 01 01 20 72 14 00 89 00 84 00 00 01 50 00
+fase3,ID 359 Muralha Negra,habilidade de Cav. Negro,pos 88 (antes ID 50),(efeitos do template 228),"nome 779, descrição 1629",0b 03 00 14 0a 00 00 00 01 01 00 00 2d 4e 01 01 01 60 10 00 e0 00 19 01 00 01 14 00
+fase3,classe 8,Cav. Negro,11 00 00 00 01 00 01 07 00 c3 00 10 00 07 0e 0f 11 00 48 92 24 01 32 1c 20 5c 48 50 04 6f a0 05 38 32 0b 42 45 74 5f 5f 03 02 26 21 00 08 51 5b 0d 00 0a 0a,5b 00 00 00 01 00 01 01 00 bd 00 13 00 01 02 03 4a 00 48 92 04 04 32 28 16 63 5f 20 06 56 e0 05 59 16 0a 6a 6c 4f 62 62 04 02 29 21 00 02 51 5b 16 00 0a 0a,"conjunto 74 (Trevas); requisito [(1, 2), (7, 2)]",
+fase3,classe 22,requisito,16,23 14 03 15 03,Erudito,
+fase3,ID 360 Tomo da Pressa,habilidade de Erudito,pos 34 (antes ID 43),HASTE,"nome 780, descrição 1631",0c 03 00 0a 1e 00 03 00 01 05 02 00 69 01 01 01 a1 e1 10 00 2a 00 58 00 00 02 50 00
+fase3,ID 361 Tomo do Ocaso,habilidade de Erudito,pos 35 (antes ID 44),(efeitos do template 35),"nome 781, descrição 1632",0d 03 00 0a 0e 00 03 00 01 05 02 00 68 01 01 01 a1 e1 10 00 23 00 58 00 00 02 50 00
+fase3,ID 362 Tomo Arcano,habilidade de Erudito,pos 36 (antes ID 45),DMG+MPOWDOWN_D,"nome 782, descrição 1633",0e 03 00 0a 0c 00 03 00 01 05 01 18 3f 88 01 01 21 f1 12 00 16 00 4a 00 00 01 32 00
+fase3,ID 363 Restaurar,habilidade de Erudito,pos 37 (antes ID 46),MP80,"nome 783, descrição 1634",0f 03 00 1e 00 00 03 00 01 01 00 00 24 01 01 01 81 61 10 00 fa 00 5f 00 00 01 28 00
+fase3,ID 364 Tomo da Égide,habilidade de Erudito,pos 38 (antes ID 47),(efeitos do template 12),"nome 784, descrição 1635",10 03 00 1e 0a 00 03 00 01 01 00 00 2d 4e 01 01 01 61 10 00 0d 00 41 00 00 01 14 00
+fase3,ID 365 Purificar,habilidade de Erudito,pos 39 (antes ID 48),(efeitos do template 4),"nome 785, descrição 1636",11 03 00 14 0c 00 04 00 01 05 02 00 26 01 01 01 81 61 10 00 05 00 39 00 00 01 64 00
+fase3,ID 366 Tomo do Sono,habilidade de Erudito,pos 40 (antes ID 49),(efeitos do template 32),"nome 786, descrição 1637",12 03 00 14 0c 00 04 00 01 05 02 00 61 01 01 01 a1 e1 10 00 21 00 55 00 00 02 28 00
+fase3,ID 367 Tomo do Silêncio,habilidade de Erudito,pos 41 (antes ID 50),(efeitos do template 41),"nome 787, descrição 1638",13 03 00 14 0a 00 03 00 01 05 02 00 6f 01 01 01 a1 e1 10 00 29 00 5e 00 00 02 28 00
+fase3,classe 22,Erudito,11 00 00 00 03 00 01 15 00 d1 00 10 00 15 2a 2b 11 00 48 92 24 01 32 1a 27 5c 43 30 04 71 d0 05 36 35 0a 3d 43 77 61 61 03 02 26 21 00 08 22 2c 10 00 0a 0a,11 00 00 00 03 00 01 19 00 d5 00 12 00 19 32 33 4b 00 40 c2 24 01 32 23 20 5a 58 70 04 60 70 04 47 3e 0a 4f 47 65 4b 4b 04 03 32 21 00 17 22 2c 17 00 0a 0a,"conjunto 75 (Tomos); requisito [(19, 3), (20, 3)]",
+fase3,nome de menu 179,movido,179,1500,libera um índice < 256 para nome de conjunto,
+fase3,classe 42,requisito,11,24 24 02 00 00,Sacerdote Mog,
+fase3,ID 368 Mog Cura,habilidade de Sacerdote Mog,pos 78 (antes ID 42),(efeitos do template 1),"nome 788, descrição 1640",14 03 07 14 06 00 04 00 01 05 01 28 a8 b4 01 01 81 61 10 00 02 00 36 00 00 01 50 00
+fase3,ID 369 Mog Curaga,habilidade de Sacerdote Mog,pos 79 (antes ID 34),(efeitos do template 2),"nome 789, descrição 1641",15 03 07 1e 0a 00 04 00 01 05 02 3c a8 b4 01 01 81 61 10 00 03 00 37 00 00 01 41 00
+fase3,ID 370 Mog Purifica,habilidade de Sacerdote Mog,pos 80 (antes ID 35),(efeitos do template 4),"nome 790, descrição 1642",16 03 00 14 12 00 04 00 01 05 02 00 26 01 01 01 81 61 10 00 05 00 39 00 00 01 64 00
+fase3,ID 371 Mog Regen,habilidade de Sacerdote Mog,pos 81 (antes ID 36),REGEN,"nome 791, descrição 1643",17 03 00 1e 0a 00 03 00 01 01 00 00 a5 01 01 01 81 61 10 00 60 00 5f 00 00 01 28 00
+fase3,ID 372 Mog Reerguer,habilidade de Sacerdote Mog,pos 82 (antes ID 38),(efeitos do template 5),"nome 792, descrição 1644",18 03 07 1e 0a 00 04 00 01 01 00 5a 0f b4 01 01 80 61 10 00 06 00 3a 00 00 01 64 00
+fase3,ID 373 Mog Égide,habilidade de Sacerdote Mog,pos 83 (antes ID 41),(efeitos do template 12),"nome 793, descrição 1645",19 03 00 14 0a 00 03 00 01 01 00 00 2d 4e 01 01 01 61 10 00 0d 00 41 00 00 01 14 00
+fase3,ID 374 Mog Reflexo,habilidade de Sacerdote Mog,pos 84 (antes ID 39),(efeitos do template 36),"nome 794, descrição 1646",1a 03 00 14 08 00 03 00 01 01 00 00 52 01 01 01 81 61 10 00 24 00 59 00 00 01 14 00
+fase3,ID 375 Prece,habilidade de Sacerdote Mog,pos 85 (antes ID 40),REGEN,"nome 795, descrição 1647",1b 03 00 1e 10 00 04 00 01 05 02 00 a5 01 01 01 81 61 10 00 0a 00 3e 00 00 01 14 00
+fase3,classe 42,Sacerdote Mog,22 00 00 00 05 00 01 29 00 e5 00 01 00 29 52 53 0d 00 48 92 24 01 32 1d 16 63 47 60 05 75 b0 06 3b 24 0c 42 56 7b 75 75 03 02 26 21 00 13 4e 57 0b 00 0a 0a,51 00 00 00 05 00 01 22 00 de 00 12 00 22 44 45 4c 00 48 92 84 00 32 1d 16 63 47 60 05 75 b0 06 3b 24 0c 42 56 7b 75 75 03 02 26 21 00 13 4e 57 18 00 0a 0a,"conjunto 76 (Prece Mog); requisito [(35, 2)]",
+fase3,nome de menu 180,movido,180,1501,libera um índice < 256 para nome de conjunto,
+fase3,classe 30,requisito,0,0 00 00 00 00,Mago Verde,
+fase3,ID 376 Cura Verde,habilidade de Mago Verde,pos 33 (antes ID 1),(efeitos do template 2),"nome 796, descrição 1649",1c 03 07 0a 0a 00 04 00 01 05 02 3c a8 b4 01 01 81 61 10 00 03 00 37 00 00 01 41 00
+fase3,ID 377 Bênção,habilidade de Mago Verde,pos 34 (antes ID 2),REGEN,"nome 797, descrição 1650",1d 03 00 0a 0e 00 04 00 01 05 02 00 a5 01 01 01 81 61 10 00 0a 00 3e 00 00 01 14 00
+fase3,ID 378 Pressa,habilidade de Mago Verde,pos 35 (antes ID 3),(efeitos do template 42),"nome 798, descrição 1651",1e 03 00 1e 14 00 03 00 01 01 00 00 69 01 01 01 81 61 10 00 2a 00 5f 00 00 01 28 00
+fase3,ID 379 Sono,habilidade de Mago Verde,pos 36 (antes ID 4),(efeitos do template 32),"nome 799, descrição 1652",1f 03 00 14 0a 00 04 00 01 05 02 00 61 01 01 01 a1 e1 10 00 21 00 55 00 00 02 28 00
+fase3,ID 380 Fortalecer,habilidade de Mago Verde,pos 37 (antes ID 5),ALLUP,"nome 800, descrição 1653",20 03 00 14 12 00 04 00 01 05 02 00 1e 01 01 01 81 61 10 00 0f 01 3e 00 00 01 14 00
+fase3,ID 381 Debilitar,habilidade de Mago Verde,pos 38 (antes ID 6),WATKDOWN+MPOWDOWN_D,"nome 801, descrição 1654",21 03 00 1e 0c 00 03 00 01 05 02 00 82 88 01 01 a1 e1 10 00 2a 01 5e 00 00 02 28 00
+fase3,ID 382 Calar,habilidade de Mago Verde,pos 39 (antes ID 7),(efeitos do template 41),"nome 802, descrição 1655",22 03 00 14 08 00 03 00 01 05 02 00 6f 01 01 01 a1 e1 10 00 29 00 5e 00 00 02 28 00
+fase3,ID 383 Reviver,habilidade de Mago Verde,pos 40 (antes ID 8),(efeitos do template 5),"nome 803, descrição 1656",23 03 07 0a 0a 00 04 00 01 01 00 5a 0f b4 01 01 80 61 10 00 06 00 3a 00 00 01 64 00
+fase3,ID 384 Proteger,habilidade de Mago Verde,pos 41 (antes ID 9),(efeitos do template 9),"nome 804, descrição 1657",24 03 00 0a 06 00 04 00 01 05 02 00 4e 01 01 01 81 61 10 00 0a 00 3e 00 00 01 14 00
+fase3,classe 30,Mago Verde,19 00 00 00 04 00 01 1d 00 d9 00 01 00 1d 3a 3b 09 00 48 92 24 01 32 1b 1f 6e 3e 00 04 58 40 04 37 30 0c 39 40 5c 4a 4a 03 02 2c 21 00 06 21 2b 00 00 0f 0a,52 00 00 00 04 00 01 1d 00 d9 00 02 00 1d 3a 3b 4d 00 08 98 24 01 32 1b 1f 6e 3e 00 04 58 40 04 37 30 0c 39 40 5c 4a 4a 03 02 2c 21 00 06 21 2b 00 00 0f 0a,conjunto 77 (Magia Verde); requisito [],
+fase3,nome de menu 181,movido,181,1502,libera um índice < 256 para nome de conjunto,
+fase3,classe 32,requisito,0,25 1c 02 00 00,Lâmina Arcana,
+fase3,ID 385 Lâmina Muda,habilidade de Lâmina Arcana,pos 54 (antes ID 172),DMG+SILENCE_D,"nome 805, descrição 1659",25 03 00 0a 00 01 80 80 01 01 00 00 3f 6e 01 01 20 72 14 00 89 00 84 00 00 01 50 00
+fase3,ID 386 Lâmina Lenta,habilidade de Lâmina Arcana,pos 55 (antes ID 173),DMG+SLOW_D,"nome 806, descrição 1660",26 03 00 14 00 01 80 80 01 01 00 00 3f 67 01 01 20 72 14 00 89 00 84 00 00 01 50 00
+fase3,ID 387 Lâmina Cega,habilidade de Lâmina Arcana,pos 56 (antes ID 174),DMG+BLIND_D,"nome 807, descrição 1661",27 03 00 14 00 01 80 80 01 01 00 00 3f 55 01 01 20 72 14 00 89 00 84 00 00 01 50 00
+fase3,ID 388 Lâmina Tóxica,habilidade de Lâmina Arcana,pos 57 (antes ID 175),DMG+POISON_D,"nome 808, descrição 1662",28 03 00 14 00 01 80 80 01 01 00 00 3f 7c 01 01 20 72 14 00 89 00 84 00 00 01 50 00
+fase3,ID 389 Corte Atordoa,habilidade de Lâmina Arcana,pos 58 (antes ID 176),DMG+DELAY_D,"nome 809, descrição 1663",29 03 00 1e 00 01 80 80 01 01 00 00 3f 1b 01 01 20 72 14 00 89 00 84 00 00 01 50 00
+fase3,ID 390 Lâmina Inerte,habilidade de Lâmina Arcana,pos 59 (antes ID 177),DMG+DISABLE_D,"nome 810, descrição 1664",2a 03 00 1e 06 01 80 80 01 01 00 00 3f 44 01 01 20 72 14 00 89 00 84 00 00 01 50 00
+fase3,ID 391 Lâmina Confusa,habilidade de Lâmina Arcana,pos 60 (antes ID 178),DMG+CONFUSE_D,"nome 811, descrição 1665",2b 03 00 1e 06 01 80 80 01 01 00 00 3f 5d 01 01 20 72 14 00 89 00 84 00 00 01 50 00
+fase3,ID 392 Lâmina Rúnica,habilidade de Lâmina Arcana,pos 61 (antes ID 179),DMG+DISPEL,"nome 812, descrição 1666",2c 03 00 14 00 01 80 80 01 01 00 00 3f 6a 01 01 20 72 14 00 89 00 84 00 00 01 50 00
+fase3,classe 32,Lâmina Arcana,37 00 00 00 04 00 01 1f 00 db 00 01 00 1f 3e 3f 1b 00 48 92 24 01 32 23 0e 6c 56 10 04 4d 90 04 44 10 0e 5e 3e 47 46 46 04 02 32 21 00 0a 36 40 00 00 46 0a,7b 00 00 00 04 00 01 1a 00 d6 00 01 00 1a 34 35 4e 00 48 12 30 01 32 28 08 6b 63 40 05 59 b0 04 4a 0b 0e 64 4f 57 48 48 04 02 38 21 00 18 36 40 19 00 46 0a,"conjunto 78 (Arte Arcana); requisito [(27, 2)]",
+fase3,classe 34,requisito,10,26 1c 02 00 00,requisito corrigido,
+texto,banco 17,descrições,373 entradas,"424 entradas, 38007 bytes",,

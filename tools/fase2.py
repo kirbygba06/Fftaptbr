@@ -182,7 +182,8 @@ def mod_itens(r, rows):
 MODULES = ['afinidades', 'requisitos', 'habilidades', 'classes', 'itens']
 
 
-def apply(r32, modules=MODULES):
+def apply(r32, modules=MODULES, extra=None):
+    """extra: função(r, rows, names, descs) chamada depois dos módulos (a Fase 3 usa para pôr os textos dela na mesma infraestrutura)."""
     from build_patch import code01, enc, px_width, ABILITY_MAX_PX
     r = bytearray(r32); rows = []
     # infraestrutura de texto (sempre)
@@ -193,11 +194,13 @@ def apply(r32, modules=MODULES):
     if 'habilidades' in modules: mod_habilidades(r, rows, names, descs)
     if 'classes' in modules: mod_classes(r, rows)
     if 'itens' in modules: mod_itens(r, rows)
+    if extra: extra(r, rows, names, descs)
     # nomes novos (tabela de menus movida) e descrições novas (banco 17 estendido)
     pool = bytearray()
     for k, n in enumerate(names):
+        n, mx = (n if isinstance(n, tuple) else (n, ABILITY_MAX_PX))
         n = n.replace('-', '|')                     # glifo do hífen nos menus
-        assert px_width(r, n) <= ABILITY_MAX_PX, 'nome largo demais: %s (%dpx)' % (n, px_width(r, n))
+        assert px_width(r, n) <= mx, 'nome largo demais: %s (%dpx)' % (n, px_width(r, n))
         s = enc(n, 2 if ' ' in n else 1)
         struct.pack_into('<I', r, MENU_NEW + 4 * (MENU_N + k), GBA + TEXT_POOL + len(pool)); pool += s
     r[TEXT_POOL:TEXT_POOL + len(pool)] = pool
@@ -206,10 +209,12 @@ def apply(r32, modules=MODULES):
     return bytes(r), rows
 
 
-def validate(r32_in, r32_out):
+def validate(r32_in, r32_out, menu_changed=()):
+    """menu_changed: índices da tabela de menus alterados de propósito (Fase 3: nomes de conjunto)."""
     errs = []
     if u32(r32_out, MENU_REFS[0]) != GBA + MENU_NEW: errs.append('menu')
-    if r32_out[MENU_NEW:MENU_NEW + 4 * MENU_N] != r32_in[MENU_OLD:MENU_OLD + 4 * MENU_N]: errs.append('cópia do menu')
+    bad = [i for i in range(MENU_N) if i not in menu_changed and u32(r32_out, MENU_NEW + 4 * i) != u32(r32_in, MENU_OLD + 4 * i)]
+    if bad: errs.append('cópia do menu: %s' % bad[:10])
     olds = {GBA + MENU_OLD, GBA + REQ_OLD}
     left = [hex(a) for a in range(0, 0x1000000, 4) if u32(r32_out, a) in olds]
     if left: errs.append('ponteiros antigos restantes: %s' % left[:10])
