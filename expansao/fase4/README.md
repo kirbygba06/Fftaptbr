@@ -1,6 +1,6 @@
 # Fase 4: classes novas com ID próprio (v5)
 
-`../FFTA_ptBR_v5_32MB.bps` é o v3 (Fase 2) com 6 classes novas, **sem tirar nenhuma classe do jogo**. Aplica na mesma ROM limpa (EU, 16 MB, CRC32 `BB37C277`); o resultado tem CRC32 `FE0A39ED`. Substitui a v4.
+`../FFTA_ptBR_v5_32MB.bps` é o v3 (Fase 2) com 6 classes novas, **sem tirar nenhuma classe do jogo**. Aplica direto na ROM europeia limpa (16 MB, CRC32 `BA5DE047`); o resultado tem CRC32 `FE0A39ED`. As versões anteriores pediam a base `BB37C277`, que é a ROM limpa com o IPS antigo do slot italiano (`reference/`). Substitui a v4.
 
 A v4 (Fase 3) punha cada classe nova no lugar de uma classe repetida entre raças, e algumas saíam do jogo. A v5 desfaz isso:
 
@@ -112,7 +112,7 @@ Veja `simulador.md`.
 
 ## Como gerar de novo
 ```
-python3 tools/make_fase4.py ROM_LIMPA.gba --rom saida_v5.gba
+python3 tools/make_fase4.py ROM_LIMPA.gba --rom saida_v5.gba      # ROM limpa BA5DE047 (o script aplica o IPS do slot italiano)
 python3 tools/fase4_notes.py saida_v5.gba > expansao/fase4/NOTAS_FASE4.md
 cd balance && python3 exp15_fase4.py base && python3 exp15_fase4.py f4 && python3 rep_fase4.py exp3_team_f4_base.json exp3_team_f4_f4.json ../expansao/fase4/simulador.md
 python3 tools/emu/battery.py ROM_V4.gba saida_v5.gba

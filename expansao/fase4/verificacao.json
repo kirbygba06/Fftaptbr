@@ -1,7 +1,7 @@
 {
  "origem": {
   "tamanho": 16777216,
-  "crc32": "BB37C277"
+  "crc32": "BA5DE047"
  },
  "resultado": {
   "tamanho": 33554432,
@@ -9,7 +9,7 @@
  },
  "bps": {
   "arquivo": "FFTA_ptBR_v5_32MB.bps",
-  "tamanho": 1316478
+  "tamanho": 1318388
  },
  "fase0": [
   "habilidades: 347 registros -> 0x1000000 (capacidade 1024), 17 ponteiros",

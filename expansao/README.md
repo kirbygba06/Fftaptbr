@@ -6,7 +6,8 @@
 
 ## Como aplicar
 - Ferramenta: Floating IPS (Flips) ou Rom Patcher JS, ambos leem BPS.
-- ROM de origem: a mesma usada no projeto, 16 MB, CRC32 `BB37C277`. O BPS confere o CRC e recusa outra ROM.
+- ROM de origem: a europeia **limpa** (`AFXP`, "Final Fantasy Tactics Advance (Europe) (En,Fr,De,Es,It)"), 16 MB, CRC32 `BA5DE047`. O BPS confere o CRC e recusa outra ROM. A americana (`AFXE`) não serve: é outra versão, com os dados em outros endereços.
+- A v5 aplica direto na ROM limpa. Os patches antigos (v2, v3 e v4) foram gerados sobre a base `BB37C277`, que é a ROM limpa com o IPS antigo de menus e status no slot italiano. Para usar um deles, aplique antes `reference/FFTA_ptBR_v2_menus_status_slot_italiano.ips` na ROM limpa; o CRC32 passa a ser `BB37C277`.
 - Se a sua ROM for diferente (outra versão ou outro patch aplicado), use o caminho por IPS (`balance/final_v2/FFTA_ptBR_rebalance_v2.ips`), que continua de 16 MB.
 - O save (`.sav`) é compatível com o v2 de 16 MB. Estados salvos do emulador também carregaram nos testes.
 - **Renomeie o save para o nome da ROM nova.** O emulador procura o save com o mesmo nome da ROM e só a extensão trocada: para `FFTA_ptBR_v5.gba`, use `FFTA_ptBR_v5.sav`, na mesma pasta ou na pasta de saves do emulador. No RetroArch a extensão é `.srm`, na pasta de saves dele. Se já houver um save com esse nome, faça backup ou apague antes, senão o emulador abre o arquivo vazio.
