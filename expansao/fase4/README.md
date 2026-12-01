@@ -112,6 +112,7 @@ Usei uma ROM só de teste, com os requisitos das classes novas zerados, e o save
     - `tools/emu/testes_fase4/stubs_unicorn.py` compara cada um dos 25 stubs com as instruções originais rodando com a posição já física, em 10 posições por ponto, de 1 a 150: 0 falhas. Os registros r4–r12 e o sp ficam intactos.
     - A função do jogo que marca uma habilidade como aprendida (`0x080D0F98`) gravou a 146 no byte 104 e a 147 no byte 141. A função que testa "aprendida" (`0x080D0FB4`) leu de volta as posições virtuais.
 8. **Bateria de regressão (v4 contra v5):** aprovada.
+   Na Fase 4.1, a primeira rodada reprovou só porque o último x da batalha não foi registrado (a v5 parou na confirmação "Executar"). A segunda rodada passou: menus de 0 a 414 px, batalha com 669 px.
     - Menus: 0 a 308 px.
     - Batalha: 567 px no 75º percentil.
     - As diferenças vêm das classes que a v4 trocava. Na v5 a Jeanne volta a ser Arqueira, por exemplo.
