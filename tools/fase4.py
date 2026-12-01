@@ -172,7 +172,7 @@ def build(r, rows, names, descs):
             rows.append(dict(modulo='fase4', alvo='ensino entrada %d' % e, campo='pares', antes=str(pairs), depois=str(keep),
                              nota='posição física emprestada a uma posição virtual'))
     M.apply(r, rows)                                          # mecânicas de motor (Fase 4.2)
-    patches, info = H.build(F2.JOB, F2.REQ_NEW, F2.RACE_PTRS, [c['index'] for c in D.CLASSES])
+    patches, info = H.build(F2.JOB, F2.REQ_NEW, F2.RACE_PTRS, [c['index'] for c in D.CLASSES], custom=M.custom_sites(r))
     for a, b in patches.items():
         r[a:a + len(b)] = b
         rows.append(dict(modulo='fase4', alvo='código %X' % a, campo='gancho', antes='', depois=b[:16].hex(' '), nota='%d bytes' % len(b)))

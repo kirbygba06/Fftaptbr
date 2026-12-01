@@ -91,7 +91,8 @@ def trampoline(addr, target, reg):
     return struct.pack('<HHI', ldr, bx, GBA + target | 1)
 
 
-def build(job_base, req_base, race_ptrs, new_indices):
+def build(job_base, req_base, race_ptrs, new_indices, custom=()):
+    """custom: [(endereço GBA da janela de 4 bytes, bytes originais, fonte do stub)] que também passam pelo veneer/despachante."""
     """Devolve {endereço: bytes} com os patches e o código novo."""
     J, Q, RP = GBA + job_base, GBA + req_base, GBA + race_ptrs
     T = GBA + NEWTAB
@@ -274,10 +275,15 @@ call_r3:
     # VENEER, que salta para o despachante D; D acha o stub do ponto pelo endereço de retorno (lr) numa tabela (retorno, stub).
     addr = CODE + len(code); addr = (addr + 0x3F) & ~0x3F; base = addr
     D = addr; table = addr + 0x40
-    stubs_at = table + 8 * len(VSITES); addr = stubs_at; stubs = b''; pairs = []
+    stubs_at = table + 8 * (len(VSITES) + len(custom)); addr = stubs_at; stubs = b''; pairs = []
     for k, site in enumerate(VSITES):
         a, w, preg = site[:3]
         st = asm(vstub(k, w, preg, len(site) > 3), GBA + addr)
+        pairs.append((a + 4 | 1, GBA + addr | 1))
+        stubs += st; addr += len(st)
+        while addr % 4: stubs += b'\x00'; addr += 1
+    for a, orig, src in custom:
+        st = asm(src, GBA + addr)
         pairs.append((a + 4 | 1, GBA + addr | 1))
         stubs += st; addr += len(st)
         while addr % 4: stubs += b'\x00'; addr += 1
@@ -305,6 +311,8 @@ d_loop:
     patches[VENEER] = v + b'\0\0' + struct.pack('<I', GBA + D | 1)
     for site in VSITES:
         patches[site[0] - GBA] = asm('bl #0x%08x' % (GBA + VENEER), site[0])
+    for a, orig, src in custom:
+        patches[a - GBA] = asm('bl #0x%08x' % (GBA + VENEER), a)
     return patches, dict(h1=h1, h2=h2, code_len=len(code), vcode=(base, len(patches[base])))
 
 

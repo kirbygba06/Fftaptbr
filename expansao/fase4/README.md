@@ -61,7 +61,9 @@ O simulador com o Encanto mais curto (4 → 3 na escala dele) só mostrou difere
 
 Ainda faltam:
 
-- **A3 (Dragonheart uma vez por batalha):** a reação é o caso 12 do despachante em `0x08132368`. Falta um bit por unidade que valha só durante a batalha: os bytes +0xE8..+0xEF já são todos usados.
+- **A3 (Dragonheart uma vez por batalha): pronta, mas desligada.**
+    - O que funciona: o gancho na pergunta "já tem Auto-Vida?" do caso 12 (`0x08132606`) consulta uma tabela de unidades que já usaram, em EWRAM `0x0203FFC0` (área que fica zerada). Só anota a unidade quando o golpe é executado de verdade: a tela de previsão de acerto também faz essa pergunta, e a diferença está no endereço de retorno salvo na pilha. A lógica passa em `tools/emu/testes_fase4/a3_unicorn.py`.
+    - O que falta: um ponto que rode uma vez só, no início da batalha, para zerar a tabela. O reset de status (`0x0809A9B4`) roda no KO, e com ele o Dragonheart voltaria a valer a cada morte, quase como no original. As rotinas de cópia de unidade (`0x080A2F68`, `0x080A18F8`) rodam também durante os turnos.
 - **A4 (Doublecast custa o dobro de MP), A2 (precisão de status por habilidade) e A5 (ataque em pinça):** ainda não comecei.
 
 ## Ganchos em código (`tools/asm_hooks.py`)
