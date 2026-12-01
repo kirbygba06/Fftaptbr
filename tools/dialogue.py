@@ -50,7 +50,7 @@ def get_string(rom, bank, o, ends, idx):
         out, _ = decompress(rom, p + 2)
         return hdr, out, True
     body = bytes(rom[p + 2:bank + ends[idx]])
-    if bank == 0x540368 and idx == len(o) - 1:   # última entrada (usada pela Fase 3): o fim calculado invade o banco seguinte; corta no 00
+    if bank == 0x540368 and idx == len(o) - 1:   # última entrada: o fim calculado invade o banco seguinte; corta no 00
         i = 0
         while i + 1 < len(body) and body[i] != 0: i += 2
         body = body[:i]
@@ -144,12 +144,6 @@ def build(rom, code01):
     from dialogue_misc import MISC
     from dialogue_classdesc import CD
     MISC[0x540368] = {**MISC[0x540368], **CD}
-    if os.environ.get('FFTA_F3'):   # Fase 3: descrições das classes novas e requisitos corrigidos (gerado por tools/make_fase3.py)
-        from f3_text import CDESC as _F3D
-        MISC[0x540368] = {**MISC[0x540368], **_F3D}
-    if os.environ.get('FFTA_F4'):   # Fase 4: descrições das classes com ID próprio (gerado por tools/make_fase4.py)
-        from f4_text import CDESC as _F4D
-        MISC[0x540368] = {**MISC[0x540368], **_F4D}
     for bk, tb in MISC.items():
         plan[bk] = auto_effects(rom, code01, bk, table=tb)
         assert len(plan[bk]) == len(tb), '%X: %s' % (bk, sorted(set(tb) - set(plan[bk])))
@@ -193,10 +187,6 @@ def build(rom, code01):
         for bk, tb in _m.RAW2.items():
             raw_idx.setdefault(bk, set()).update(tb)
             plan[bk] = {**plan.get(bk, {}), **tb}
-    if os.environ.get('FFTA_V2'):   # Rebalance v2: descrições das habilidades novas
-        from v2_text import DESCS as _V2D
-        raw_idx.setdefault(0x529514, set()).update(_V2D)
-        plan[0x529514] = {**plan.get(0x529514, {}), **_V2D}
     from dialogue_laws import pen2
     from textbanks import to_markup as _tmk
     _ol = banks.parse_bank(0x54382C); _el = _ol[1:] + [_ol[-1] + 300]
