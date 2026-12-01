@@ -9,6 +9,7 @@
 - ROM de origem: a mesma usada no projeto, 16 MB, CRC32 `BB37C277`. O BPS confere o CRC e recusa outra ROM.
 - Se a sua ROM for diferente (outra versão ou outro patch aplicado), use o caminho por IPS (`balance/final_v2/FFTA_ptBR_rebalance_v2.ips`), que continua de 16 MB.
 - O save (`.sav`) é compatível com o v2 de 16 MB. Estados salvos do emulador também carregaram nos testes.
+- **Renomeie o save para o nome da ROM nova.** O emulador procura o save com o mesmo nome da ROM e só a extensão trocada: para `FFTA_ptBR_v5.gba`, use `FFTA_ptBR_v5.sav`, na mesma pasta ou na pasta de saves do emulador. No RetroArch a extensão é `.srm`, na pasta de saves dele. Se já houver um save com esse nome, faça backup ou apague antes, senão o emulador abre o arquivo vazio.
 
 ## O que mudou na ROM
 | Tabela | Antes | Agora | Ponteiros trocados |
