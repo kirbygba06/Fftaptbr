@@ -99,7 +99,9 @@ def build(r, rows, names, descs):
         else: r[j + 0x30] = 0
         # habilidades: posições novas no fim da lista da raça
         race = r[j + 4]; L = F2.race_list(r, race)
-        p0 = c['pos0']; p1 = p0 + len(c['kit']) - 1
+        if race == 1: p0 = c['pos0']                         # Humano: 142 (e as virtuais 144+)
+        else: p0 = 1 + max(q for q in range(H.VPOS0) if r[L + 8 * q:L + 8 * q + 8] != bytes(8))   # primeira livre da raça
+        p1 = p0 + len(c['kit']) - 1
         assert p1 < (H.VPOS_END if race == 1 else H.VPOS0), (c['pt'], p1)
         for p in range(p0, p1 + 1): assert r[L + 8 * p:L + 8 * p + 8] == bytes(8), (c['pt'], 'posição ocupada', p)
         r[j + 0x2E] = p0; r[j + 0x2F] = p1
@@ -137,6 +139,24 @@ def build(r, rows, names, descs):
                              antes='posição %d (nova)' % p, depois='+'.join(s['eff'] or ['(template %d)' % s['t']]),
                              nota='ensinada pelo item %d; nome %d, descrição %d' % (pick[0], name_idx, desc_id), registro=rec.hex(' ')))
             nid += 1
+        # reação e suporte: entrada copiada de outra raça, posições logo depois do kit
+        for rs in D.CLASS_RS[c['key']]:
+            p = r[j + 0x2F] + 1; e = bytes.fromhex(D.RS[rs])
+            assert p < H.VPOS0 and r[L + 8 * p:L + 8 * p + 8] == bytes(8), (c['pt'], rs, p)
+            assert all(r[L + 8 * q + 4:L + 8 * q + 7] != e[4:7] for q in range(H.VPOS0)), ('repetida na raça', c['pt'], rs)
+            r[L + 8 * p:L + 8 * p + 8] = e; r[j + 0x2F] = p
+            k = len(c['kit']) - 1; pick = None
+            for cpool in (weap, other):
+                order = sorted(range(len(cpool)), key=lambda q: (cpool[q][1] in used, ITEM_USES.get(cpool[q][1], 0), -q))
+                for q in order:
+                    price, item, entry = cpool[q]
+                    if add_pair(r, entry, ci, p):
+                        pick = (item, price); used.append(item); ITEM_USES[item] = ITEM_USES.get(item, 0) + 1; break
+                if pick: break
+            assert pick, ('nenhum item com vaga para', c['pt'], rs)
+            TEACH_LOG.append((c['pt'], rs, pick[0], pick[1]))
+            rows.append(dict(modulo='fase4', alvo='posição %d' % p, campo='reação/suporte de %s' % c['pt'], antes='(vazio)',
+                             depois=rs, nota='ensinada pelo item %d' % pick[0], registro=e.hex(' ')))
         rows.append(dict(modulo='fase4', alvo='classe índice %d' % ci, campo=c['pt'], antes='(vazio)', depois=bytes(r[j:j + 0x34]).hex(' '),
                          nota='conjunto %d; posições %d-%d; requisito %s' % (si, p0, p1, c['req'])))
     r[F3.SET_POOL:F3.SET_POOL + len(pool)] = pool

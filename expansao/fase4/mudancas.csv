@@ -84,7 +84,9 @@ fase4,ID 362 Tomo da Égide,habilidade de Erudito,posição 99 (nova),(template 
 fase4,ID 363 Purificar,habilidade de Erudito,posição 100 (nova),(template 4),"ensinada pelo item 149; nome 783, descrição 1634",0f 03 00 1e 0c 00 04 00 01 05 02 00 26 01 01 01 81 61 10 00 05 00 39 00 00 01 64 00
 fase4,ID 364 Tomo do Sono,habilidade de Erudito,posição 101 (nova),(template 32),"ensinada pelo item 151; nome 784, descrição 1635",10 03 00 1e 0c 00 04 00 01 05 02 00 61 01 01 01 a1 e1 10 00 21 00 55 00 00 02 28 00
 fase4,ID 365 Tomo do Silêncio,habilidade de Erudito,posição 102 (nova),(template 41),"ensinada pelo item 150; nome 785, descrição 1636",11 03 00 1e 0a 00 03 00 01 05 02 00 6f 01 01 01 a1 e1 10 00 29 00 5e 00 00 02 28 00
-fase4,classe índice 117,Erudito,(vazio),4f 00 00 00 03 00 01 19 00 d5 00 12 00 19 32 33 4b 00 40 c2 24 01 32 23 20 5a 58 70 04 60 70 04 47 3e 0a 4f 47 65 4b 4b 04 03 32 21 00 17 5f 66 17 00 14 0a,"conjunto 75; posições 95-102; requisito [(19, 3), (20, 3)]",
+fase4,posição 103,reação/suporte de Erudito,(vazio),Auto-Regen,ensinada pelo item 151,e9 01 9f 01 0e 00 02 1e
+fase4,posição 104,reação/suporte de Erudito,(vazio),Concentrar,ensinada pelo item 152,40 01 f6 00 0d 00 03 1e
+fase4,classe índice 117,Erudito,(vazio),4f 00 00 00 03 00 01 19 00 d5 00 12 00 19 32 33 4b 00 40 c2 24 01 32 23 20 5a 58 70 04 60 70 04 47 3e 0a 4f 47 65 4b 4b 04 03 32 21 00 17 5f 68 17 00 14 0a,"conjunto 75; posições 95-102; requisito [(19, 3), (20, 3)]",
 fase4,nome de menu 180,movido,180,1501,,
 fase4,ID 366 Mog Cura,habilidade de Sacerdote Mog,posição 88 (nova),(template 1),"ensinada pelo item 136; nome 786, descrição 1638",12 03 07 0a 06 00 04 00 01 05 01 28 a8 b4 01 01 81 61 10 00 02 00 36 00 00 01 50 00
 fase4,ID 367 Mog Curaga,habilidade de Sacerdote Mog,posição 89 (nova),(template 2),"ensinada pelo item 137; nome 787, descrição 1639",13 03 07 0a 0a 00 04 00 01 05 02 3c a8 b4 01 01 81 61 10 00 03 00 37 00 00 01 41 00
@@ -94,7 +96,9 @@ fase4,ID 370 Mog Reerguer,habilidade de Sacerdote Mog,posição 92 (nova),(templ
 fase4,ID 371 Mog Égide,habilidade de Sacerdote Mog,posição 93 (nova),(template 12),"ensinada pelo item 141; nome 791, descrição 1643",17 03 00 1e 0a 00 03 00 01 01 00 00 2d 4e 01 01 01 61 10 00 0d 00 41 00 00 01 14 00
 fase4,ID 372 Mog Reflexo,habilidade de Sacerdote Mog,posição 94 (nova),(template 36),"ensinada pelo item 142; nome 792, descrição 1644",18 03 00 1e 08 00 03 00 01 01 00 00 52 01 01 01 81 61 10 00 24 00 59 00 00 01 14 00
 fase4,ID 373 Prece,habilidade de Sacerdote Mog,posição 95 (nova),REGEN,"ensinada pelo item 143; nome 793, descrição 1645",19 03 00 1e 10 00 04 00 01 05 02 00 a5 01 01 01 81 61 10 00 0a 00 3e 00 00 01 14 00
-fase4,classe índice 118,Sacerdote Mog,(vazio),51 00 00 00 05 00 01 22 00 de 00 12 00 22 44 45 4c 00 48 92 84 00 32 1d 16 63 47 60 05 75 b0 06 3b 24 0c 42 56 7b 75 75 03 02 26 21 00 13 58 5f 18 00 3c 0c,"conjunto 76; posições 88-95; requisito [(35, 2)]",
+fase4,posição 96,reação/suporte de Sacerdote Mog,(vazio),Absorver MP,ensinada pelo item 143,2d 01 e3 00 0f 00 02 1e
+fase4,posição 97,reação/suporte de Sacerdote Mog,(vazio),Meio MP,ensinada pelo item 142,2f 01 e5 00 0a 00 03 1e
+fase4,classe índice 118,Sacerdote Mog,(vazio),51 00 00 00 05 00 01 22 00 de 00 12 00 22 44 45 4c 00 48 92 84 00 32 1d 16 63 47 60 05 75 b0 06 3b 24 0c 42 56 7b 75 75 03 02 26 21 00 13 58 61 18 00 3c 0c,"conjunto 76; posições 88-95; requisito [(35, 2)]",
 fase4,nome de menu 181,movido,181,1502,,
 fase4,ID 374 Cura Verde,habilidade de Mago Verde,posição 85 (nova),(template 2),"ensinada pelo item 121; nome 794, descrição 1647",1a 03 07 0a 0a 00 04 00 01 05 02 3c a8 b4 01 01 81 61 10 00 03 00 37 00 00 01 41 00
 fase4,ID 375 Bênção,habilidade de Mago Verde,posição 86 (nova),REGEN,"ensinada pelo item 122; nome 795, descrição 1648",1b 03 00 0a 0e 00 04 00 01 05 02 00 a5 01 01 01 81 61 10 00 0a 00 3e 00 00 01 14 00
@@ -105,17 +109,21 @@ fase4,ID 379 Debilitar,habilidade de Mago Verde,posição 90 (nova),WATKDOWN+MPO
 fase4,ID 380 Calar,habilidade de Mago Verde,posição 91 (nova),(template 41),"ensinada pelo item 129; nome 800, descrição 1653",20 03 00 1e 08 00 03 00 01 05 02 00 6f 01 01 01 a1 e1 10 00 29 00 5e 00 00 02 28 00
 fase4,ID 381 Reviver,habilidade de Mago Verde,posição 92 (nova),(template 5),"ensinada pelo item 124; nome 801, descrição 1654",21 03 07 1e 0a 00 04 00 01 01 00 5a 0f b4 01 01 80 61 10 00 06 00 3a 00 00 01 64 00
 fase4,ID 382 Proteger,habilidade de Mago Verde,posição 93 (nova),(template 9),"ensinada pelo item 129; nome 802, descrição 1655",22 03 00 1e 06 00 04 00 01 05 02 00 4e 01 01 01 81 61 10 00 0a 00 3e 00 00 01 14 00
-fase4,classe índice 119,Mago Verde,(vazio),52 00 00 00 04 00 01 1d 00 d9 00 02 00 1d 3a 3b 4d 00 08 98 24 01 32 1b 1f 6e 3e 00 04 58 40 04 37 30 0c 39 40 5c 4a 4a 03 02 2c 21 00 06 55 5d 00 00 0f 0a,conjunto 77; posições 85-93; requisito [],
+fase4,posição 94,reação/suporte de Mago Verde,(vazio),Apressar Final,ensinada pelo item 126,8b 01 41 01 01 00 02 1e
+fase4,posição 95,reação/suporte de Mago Verde,(vazio),Imunidade,ensinada pelo item 125,d3 01 89 01 0b 00 03 1e
+fase4,classe índice 119,Mago Verde,(vazio),52 00 00 00 04 00 01 1d 00 d9 00 02 00 1d 3a 3b 4d 00 08 98 24 01 32 1b 1f 6e 3e 00 04 58 40 04 37 30 0c 39 40 5c 4a 4a 03 02 2c 21 00 06 55 5f 00 00 0f 0a,conjunto 77; posições 85-93; requisito [],
 fase4,nome de menu 182,movido,182,1503,,
-fase4,ID 383 Lâmina Muda,habilidade de Lâmina Arcana,posição 94 (nova),DMG+SILENCE_D,"ensinada pelo item 88; nome 803, descrição 1657",23 03 00 0a 00 01 80 80 01 01 00 00 3f 6e 01 01 20 72 14 00 89 00 84 00 00 01 50 00
-fase4,ID 384 Lâmina Lenta,habilidade de Lâmina Arcana,posição 95 (nova),DMG+SLOW_D,"ensinada pelo item 90; nome 804, descrição 1658",24 03 00 0a 00 01 80 80 01 01 00 00 3f 67 01 01 20 72 14 00 89 00 84 00 00 01 50 00
-fase4,ID 385 Lâmina Cega,habilidade de Lâmina Arcana,posição 96 (nova),DMG+BLIND_D,"ensinada pelo item 91; nome 805, descrição 1659",25 03 00 14 00 01 80 80 01 01 00 00 3f 55 01 01 20 72 14 00 89 00 84 00 00 01 50 00
-fase4,ID 386 Lâmina Tóxica,habilidade de Lâmina Arcana,posição 97 (nova),DMG+POISON_D,"ensinada pelo item 89; nome 806, descrição 1660",26 03 00 14 00 01 80 80 01 01 00 00 3f 7c 01 01 20 72 14 00 89 00 84 00 00 01 50 00
-fase4,ID 387 Corte Atordoa,habilidade de Lâmina Arcana,posição 98 (nova),DMG+DELAY_D,"ensinada pelo item 93; nome 807, descrição 1661",27 03 00 14 00 01 80 80 01 01 00 00 3f 1b 01 01 20 72 14 00 89 00 84 00 00 01 50 00
-fase4,ID 388 Lâmina Inerte,habilidade de Lâmina Arcana,posição 99 (nova),DMG+DISABLE_D,"ensinada pelo item 96; nome 808, descrição 1662",28 03 00 1e 06 01 80 80 01 01 00 00 3f 44 01 01 20 72 14 00 89 00 84 00 00 01 50 00
-fase4,ID 389 Lâmina Confusa,habilidade de Lâmina Arcana,posição 100 (nova),DMG+CONFUSE_D,"ensinada pelo item 92; nome 809, descrição 1663",29 03 00 1e 06 01 80 80 01 01 00 00 3f 5d 01 01 20 72 14 00 89 00 84 00 00 01 50 00
-fase4,ID 390 Lâmina Rúnica,habilidade de Lâmina Arcana,posição 101 (nova),DMG+DISPEL,"ensinada pelo item 92; nome 810, descrição 1664",2a 03 00 1e 00 01 80 80 01 01 00 00 3f 6a 01 01 20 72 14 00 89 00 84 00 00 01 50 00
-fase4,classe índice 120,Lâmina Arcana,(vazio),7b 00 00 00 04 00 01 1a 00 d6 00 01 00 1a 34 35 4e 00 48 12 30 01 32 28 08 6b 63 40 05 59 b0 04 4a 0b 0e 64 4f 57 48 48 04 02 38 21 00 18 5e 65 19 00 46 0a,"conjunto 78; posições 94-101; requisito [(27, 2)]",
+fase4,ID 383 Lâmina Muda,habilidade de Lâmina Arcana,posição 96 (nova),DMG+SILENCE_D,"ensinada pelo item 88; nome 803, descrição 1657",23 03 00 0a 00 01 80 80 01 01 00 00 3f 6e 01 01 20 72 14 00 89 00 84 00 00 01 50 00
+fase4,ID 384 Lâmina Lenta,habilidade de Lâmina Arcana,posição 97 (nova),DMG+SLOW_D,"ensinada pelo item 90; nome 804, descrição 1658",24 03 00 0a 00 01 80 80 01 01 00 00 3f 67 01 01 20 72 14 00 89 00 84 00 00 01 50 00
+fase4,ID 385 Lâmina Cega,habilidade de Lâmina Arcana,posição 98 (nova),DMG+BLIND_D,"ensinada pelo item 91; nome 805, descrição 1659",25 03 00 14 00 01 80 80 01 01 00 00 3f 55 01 01 20 72 14 00 89 00 84 00 00 01 50 00
+fase4,ID 386 Lâmina Tóxica,habilidade de Lâmina Arcana,posição 99 (nova),DMG+POISON_D,"ensinada pelo item 89; nome 806, descrição 1660",26 03 00 14 00 01 80 80 01 01 00 00 3f 7c 01 01 20 72 14 00 89 00 84 00 00 01 50 00
+fase4,ID 387 Corte Atordoa,habilidade de Lâmina Arcana,posição 100 (nova),DMG+DELAY_D,"ensinada pelo item 93; nome 807, descrição 1661",27 03 00 14 00 01 80 80 01 01 00 00 3f 1b 01 01 20 72 14 00 89 00 84 00 00 01 50 00
+fase4,ID 388 Lâmina Inerte,habilidade de Lâmina Arcana,posição 101 (nova),DMG+DISABLE_D,"ensinada pelo item 96; nome 808, descrição 1662",28 03 00 1e 06 01 80 80 01 01 00 00 3f 44 01 01 20 72 14 00 89 00 84 00 00 01 50 00
+fase4,ID 389 Lâmina Confusa,habilidade de Lâmina Arcana,posição 102 (nova),DMG+CONFUSE_D,"ensinada pelo item 92; nome 809, descrição 1663",29 03 00 1e 06 01 80 80 01 01 00 00 3f 5d 01 01 20 72 14 00 89 00 84 00 00 01 50 00
+fase4,ID 390 Lâmina Rúnica,habilidade de Lâmina Arcana,posição 103 (nova),DMG+DISPEL,"ensinada pelo item 92; nome 810, descrição 1664",2a 03 00 1e 00 01 80 80 01 01 00 00 3f 6a 01 01 20 72 14 00 89 00 84 00 00 01 50 00
+fase4,posição 104,reação/suporte de Lâmina Arcana,(vazio),Contra Ataque,ensinada pelo item 96,e8 00 9e 00 08 00 02 1e
+fase4,posição 105,reação/suporte de Lâmina Arcana,(vazio),Mão Dupla,ensinada pelo item 93,ef 01 a5 01 07 00 03 1e
+fase4,classe índice 120,Lâmina Arcana,(vazio),7b 00 00 00 04 00 01 1a 00 d6 00 01 00 1a 34 35 4e 00 48 12 30 01 32 28 08 6b 63 40 05 59 b0 04 4a 0b 0e 64 4f 57 48 48 04 02 38 21 00 18 60 69 19 00 46 0a,"conjunto 78; posições 96-103; requisito [(27, 2)]",
 fase4,nome de menu 183,movido,183,1504,,
 fase4,ID 391 Areia nos Olhos,habilidade de Trapaceiro,posição 77 (nova),BLIND,"ensinada pelo item 1; nome 811, descrição 1666",2b 03 00 0a 08 00 04 00 01 05 02 00 57 01 01 01 a1 e1 10 00 21 00 55 00 00 02 28 00
 fase4,ID 392 Rasteira,habilidade de Trapaceiro,posição 78 (nova),DMG+IMMO_D,"ensinada pelo item 2; nome 812, descrição 1667",2c 03 00 0a 00 01 80 80 01 01 00 00 3f 48 01 01 20 72 14 00 89 00 84 00 00 01 50 00
@@ -125,7 +133,9 @@ fase4,ID 395 Golpe Baixo,habilidade de Trapaceiro,posição 81 (nova),DMG+DISABL
 fase4,ID 396 Saque,habilidade de Trapaceiro,posição 82 (nova),(template 81),"ensinada pelo item 6; nome 816, descrição 1671",30 03 00 1e 00 01 80 80 01 01 00 00 c0 98 01 01 20 72 14 00 4f 00 86 00 02 01 1e 00
 fase4,ID 397 Truque Sujo,habilidade de Trapaceiro,posição 83 (nova),DMG+CONFUSE_D,"ensinada pelo item 65; nome 817, descrição 1672",31 03 00 1e 06 01 80 80 01 01 00 00 3f 5d 01 01 20 72 14 00 89 00 84 00 00 01 50 00
 fase4,ID 398 Provocação,habilidade de Trapaceiro,posição 84 (nova),(template 82),"ensinada pelo item 64; nome 818, descrição 1673",32 03 00 1e 00 00 01 02 01 05 02 00 9b 01 01 01 20 60 10 00 50 00 87 00 00 02 1e 00
-fase4,classe índice 121,Trapaceiro,(vazio),50 00 00 00 02 00 01 0b 00 c7 00 12 00 0b 16 17 4f 00 48 82 24 04 32 30 0a 60 6b 70 05 48 70 04 69 15 0b 68 62 42 4a 4a 05 02 32 21 00 0c 4d 54 1a 00 46 0d,"conjunto 79; posições 77-84; requisito [(12, 2)]",
+fase4,posição 85,reação/suporte de Trapaceiro,(vazio),Pegar,ensinada pelo item 62,f6 00 ac 00 04 00 02 1e
+fase4,posição 86,reação/suporte de Trapaceiro,(vazio),Concentrar,ensinada pelo item 64,40 01 f6 00 0d 00 03 1e
+fase4,classe índice 121,Trapaceiro,(vazio),50 00 00 00 02 00 01 0b 00 c7 00 12 00 0b 16 17 4f 00 48 82 24 04 32 30 0a 60 6b 70 05 48 70 04 69 15 0b 68 62 42 4a 4a 05 02 32 21 00 0c 4d 56 1a 00 46 0d,"conjunto 79; posições 77-84; requisito [(12, 2)]",
 fase4,ensino entrada 365,pares,"[(96, 176), (4, 56), (80, 3), (71, 12), (11, 103), (71, 51), (55, 55), (3, 3)]","[(96, 176), (4, 56), (80, 3), (71, 12), (71, 51), (55, 55), (3, 3)]",posição física emprestada a uma posição virtual,
 fase4,código 1070000,gancho,,f0 b5 04 46 0d 46 00 f0 21 f8 00 06 00 0e 06 46,1096 bytes,
 fase4,código 106F000,gancho,,74 75 76 77 78 79 00,7 bytes,
@@ -134,6 +144,8 @@ fase4,código CCA58,gancho,,00 49 08 47 01 04 07 09,8 bytes,
 fase4,código CCE82,gancho,,7f 2e,2 bytes,
 fase4,código CC8C4,gancho,,94 20,2 bytes,
 fase4,código CC92E,gancho,,94 20,2 bytes,
+fase4,código D0AA6,gancho,,94 21,2 bytes,
+fase4,código D0B20,gancho,,94 27,2 bytes,
 fase4,código 1070480,gancho,,81 b0 07 b4 70 46 05 49 0a 68 08 31 82 42 fb d1,1580 bytes,
 fase4,código 370D68,gancho,,81 b0 01 b4 01 48 01 90 01 bd 00 00 81 04 07 09,16 bytes,
 fase4,código 4AF20,gancho,,25 f3 22 ff,4 bytes,

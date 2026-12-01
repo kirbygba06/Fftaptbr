@@ -15,6 +15,7 @@ Ganchos:
   H2  em 0x080CCA58 (não achou na faixa da raça): procura o conjunto nas classes novas
   P1  0x080CCE82 cmp r6,#0x73 -> #0x7F (posição -> classe enxerga os índices novos)
   P2  0x080CC8C4 e 0x080CC92E ldrb r0,[r0] -> movs r0,#VPOS_END (percorre também as posições virtuais)
+  P3  0x080D0AA6 e 0x080D0B20 (listas de reação e suporte, função 0x080D0A0C): mesmo limite +0x34 -> #VPOS_END
   AP  posições virtuais: o vetor de AP da unidade tem 144 bytes (+0x40..+0xCF, posições 0-143); +0xD0 em diante são campos de
       batalha e contadores. A lista humana ocupa 1-141, então as posições 144+ da lista (só o Humano usa) são virtuais: cada
       ponto do código que monta o endereço unidade+0x40+posição (25 lugares, VSITES) passa por um stub que troca a posição
@@ -267,6 +268,8 @@ call_r3:
     patches[0x0CCE82] = asm('cmp r6, #0x7f', GBA + 0x0CCE82)
     patches[0x0CC8C4] = asm('movs r0, #%d' % VPOS_END, GBA + 0x0CC8C4)
     patches[0x0CC92E] = asm('movs r0, #%d' % VPOS_END, GBA + 0x0CC92E)
+    patches[0x0D0AA6] = asm('movs r1, #%d' % VPOS_END, GBA + 0x0D0AA6)
+    patches[0x0D0B20] = asm('movs r7, #%d' % VPOS_END, GBA + 0x0D0B20)
     # posições virtuais. O BL do Thumb-1 não alcança a área nova (32 MB), então cada ponto faz BL para um veneer único em
     # VENEER, que salta para o despachante D; D acha o stub do ponto pelo endereço de retorno (lr) numa tabela (retorno, stub).
     addr = CODE + len(code); addr = (addr + 0x3F) & ~0x3F; base = addr
@@ -348,7 +351,8 @@ def check_vsites(r):
 
 
 ORIG = {0x0CC37C: bytes.fromhex('f0b55746 4e464546'), 0x0CCA58: bytes.fromhex('40460321 fef7cefe'),
-        0x0CCE82: bytes.fromhex('732e'), 0x0CC8C4: bytes.fromhex('0078'), 0x0CC92E: bytes.fromhex('0078')}
+        0x0CCE82: bytes.fromhex('732e'), 0x0CC8C4: bytes.fromhex('0078'), 0x0CC92E: bytes.fromhex('0078'),
+        0x0D0AA6: bytes.fromhex('0978'), 0x0D0B20: bytes.fromhex('3f78')}
 
 
 def check_orig(r):

@@ -1,6 +1,6 @@
 # Fase 4: classes novas com ID próprio (v5)
 
-`../FFTA_ptBR_v5_32MB.bps` é o v3 (Fase 2) com 6 classes novas, **sem tirar nenhuma classe do jogo**. Aplica direto na ROM europeia limpa (16 MB, CRC32 `BA5DE047`); o resultado tem CRC32 `FE0A39ED`. As versões anteriores pediam a base `BB37C277`, que é a ROM limpa com o IPS antigo do slot italiano (`reference/`). Substitui a v4.
+`../FFTA_ptBR_v5_32MB.bps` é o v3 (Fase 2) com 6 classes novas, **sem tirar nenhuma classe do jogo**. Aplica direto na ROM europeia limpa (16 MB, CRC32 `BA5DE047`); o resultado tem CRC32 `46535ED2`. As versões anteriores pediam a base `BB37C277`, que é a ROM limpa com o IPS antigo do slot italiano (`reference/`). Substitui a v4.
 
 A v4 (Fase 3) punha cada classe nova no lugar de uma classe repetida entre raças, e algumas saíam do jogo. A v5 desfaz isso:
 
@@ -32,6 +32,22 @@ Arquivos:
 | Conjunto de comando | entrada nova na tabela de conjuntos movida (Fase 3), com nome num índice de menu abaixo de 256 |
 | Nome e descrição | tabela de nomes (91, 79, 81, 82, 123, 80) e banco `0x540368`, via tradução (`FFTA_F4`) |
 
+## Reação e suporte (Fase 4.1)
+
+Cada classe nova fora do Humano ensina uma reação e um suporte, em 2 posições logo depois do kit, com item próprio e 300 AP:
+
+| Classe | Reação | Suporte |
+|---|---|---|
+| Erudito | Auto-Regen | Concentrar |
+| Sacerdote Mog | Absorver MP | Meio MP |
+| Mago Verde | Apressar Final | Imunidade |
+| Lâmina Arcana | Contra Ataque | Mão Dupla |
+| Trapaceiro | Pegar | Concentrar |
+
+A entrada (nome, descrição, ID, tipo e AP) é copiada inteira de uma raça que já tem a habilidade e só vai para uma raça que ainda não a tem. O jogo reaproveita reação e suporte entre raças, mas nunca repete a mesma habilidade duas vezes na lista de uma raça, e o gerador recusa isso. O Cavaleiro Negro fica sem: o Humano não tem posição livre.
+
+As posições das classes novas fora do Humano agora são calculadas: cada classe começa na primeira posição livre da raça.
+
 ## Ganchos em código (`tools/asm_hooks.py`)
 
 O jogo fixa as classes por raça em faixas de índice (2–12, 13–19, 20–27, 28–35, 36–43). Os ganchos ensinam o jogo a enxergar os índices novos:
@@ -42,6 +58,7 @@ O jogo fixa as classes por raça em faixas de índice (2–12, 13–19, 20–27,
 | H2 | `0x080CCA58` (conjunto → classe) | se o conjunto não está na faixa da raça, procura nas classes novas |
 | P1 | `0x080CCE82` | a busca posição → classe vai até o índice `0x7F` (antes `0x73`) |
 | P2 | `0x080CC8C4` e `0x080CC92E` | a lista de conjuntos secundários percorre as posições até 147. Antes parava no tamanho da lista da raça gravado na unidade quando ela entrou no clã |
+| P3 | `0x080D0AA6` e `0x080D0B20` (função `0x080D0A0C`) | as listas de reação e suporte do "Escolher Habil." também percorrem até 147; tinham o mesmo limite do P2 |
 | AP | 25 pontos do código | posições virtuais (abaixo) |
 
 ### Posições virtuais (o limite do save)
@@ -89,6 +106,7 @@ Usei uma ROM só de teste, com os requisitos das classes novas zerados, e o save
     - A lista de batalha mostrou Golpe Sombrio, Aura Negra (144 → 0) e Muralha Negra (147 → 141).
     - A Lâmina Maldita (145 → 103), ainda sem o AP necessário, ficou de fora, como deve.
 5. **Conjuntos secundários:** a lista do "Escolher Habil." continua certa com o laço até 147.
+   As listas de reação e suporte também: com as posições do Sacerdote Mog marcadas como dominadas na RAM, o Montblanc equipou Absorver MP e Meio MP. As listas do Marche no save zerado saem iguais às da v4. Vigiando o byte +0x34 da unidade em menus, loja, Mudar Classe e batalha, não sobrou outro laço preso a ele.
 6. **Requisito real (ROM do BPS, save do jogo zerado):** o Caines (Nu Mou, Mago Branco x7 e Mago Negro x5) vê o Erudito e também o Ilusionista. O Marche, sem nenhuma habilidade de Mago Negro, não vê o Cavaleiro Negro, como deve.
 7. **Testes no unicorn** (a CPU executa o código da própria ROM):
     - `tools/emu/testes_fase4/stubs_unicorn.py` compara cada um dos 25 stubs com as instruções originais rodando com a posição já física, em 10 posições por ponto, de 1 a 150: 0 falhas. Os registros r4–r12 e o sp ficam intactos.
@@ -105,7 +123,7 @@ Veja `simulador.md`.
 ## O que falta
 
 - **Ganho de AP no fim da batalha** para as posições virtuais: o stub desse ponto (`0x0804AF20`) passou no teste diferencial, mas ainda não terminei uma batalha com o Cavaleiro Negro para ver o AP subir no jogo.
-- **Reação e suporte das classes novas:** elas só têm habilidades de ação. O simulador aponta isso como a causa provável do Mago Verde fraco (veja `simulador.md`).
+- **Mago Verde fraco no simulador (nível 25):** a reação e o suporte não mudam o nível 25, porque custam 300 AP e o simulador não modela reações (veja `simulador.md`).
 - **Saves com AP antigo na posição 103:** quem tinha AP nela (só pelo item da entrada de ensino 365, numa unidade da classe 11) começa a Lâmina Maldita do Cavaleiro Negro com esse AP.
 - **Etiqueta de classe** ao lado das habilidades novas no Info da loja: mostra "EXPERT". É gráfico.
 - **Mecânicas novas em ASM** (fila do plano A da Fase 4): começam depois desta correção.

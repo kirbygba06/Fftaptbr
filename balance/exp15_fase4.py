@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Fase 4 no simulador: base = v3 (v2 + Fase 2 completa) contra v3 + as 6 classes novas da Fase 4.
 Diferente da Fase 3, nenhuma classe sai: as novas entram como jobs extras (IDs 115+), com atributos, equipamento, perfil, kit,
-requisito e afinidade próprios. Não têm reação nem suporte próprios (a faixa delas só tem habilidades de ação).
+requisito e afinidade próprios, e (Fase 4.1) reação e suporte copiados de outras raças (o Cavaleiro Negro não tem).
 Uso: python3 exp15_fase4.py base|f4 [seed]"""
 import sys, copy
 LABEL = sys.argv[1] if len(sys.argv) > 1 else 'base'
@@ -13,6 +13,8 @@ import sim, sim2, progression, exp3, fase4_design as D
 E13 = E14.E13
 EN = {'cng': 'Dark Knight', 'eru': 'Scholar', 'sac': 'Mog Priest', 'vrd': 'Green Mage', 'lar': 'Arcane Blade', 'trp': 'Trickster'}
 PROF = {'cng': sim.PHYS, 'eru': sim.MAGE, 'sac': sim.HEAL, 'vrd': sim.HEAL, 'lar': sim.PHYS, 'trp': sim.PHYS}
+RS_EN = {'Auto-Regen': 'Auto-Regen', 'Concentrar': 'Concentrate', 'Absorver MP': 'Absorb MP', 'Meio MP': 'Half MP',
+         'Apressar Final': 'Last Quicken', 'Imunidade': 'Immunity', 'Contra Ataque': 'Counter', 'Mão Dupla': 'Doublehand', 'Pegar': 'Catch'}
 REQ_EN = {1: 'Soldier', 7: 'Black Mage', 19: 'White Mage', 20: 'Black Mage', 35: 'Animist', 27: 'Fencer', 12: 'Warrior'}
 
 if LABEL == 'f4':
@@ -47,6 +49,9 @@ if LABEL == 'f4':
             sim2.CAT[sim2.norm(s['pt'])] = E14.new_ab(s)
             for K in (sim2.KIT, progression.KIT):
                 K.append(dict(cls=n, name=s['pt'], item=items[i % len(items)], ap=D.AP_TIERS[i] * 10, type='A', desc=s['desc']))
+        for rs in D.CLASS_RS[c['key']]:                       # reação e suporte (Fase 4.1), nomes do catálogo do simulador
+            for K in (sim2.KIT, progression.KIT):
+                K.append(dict(cls=n, name=RS_EN[rs], item=items[-1], ap=300, type='S', desc=''))
 
 if __name__ == '__main__':
     seed = int(sys.argv[2]) if len(sys.argv) > 2 else 101

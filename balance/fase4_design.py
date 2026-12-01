@@ -54,6 +54,17 @@ for c in CLASSES:
     c.setdefault('stat_mods', {})
     if c['key'] == 'sac': c['stat_mods'] = {}
 
+# Reação e suporte (Fase 4.1), com os nomes que o jogo mostra: entradas copiadas inteiras da lista de uma raça que já as tem (nome, descrição, ID, tipo, AP/10).
+# Cada uma só vai para uma raça que ainda não a tem, para não repetir a mesma habilidade duas vezes na lista de uma raça (o
+# jogo nunca faz isso). O Cavaleiro Negro fica sem: o Humano não tem posição livre.
+RS = {
+    'Auto-Regen': 'e9 01 9f 01 0e 00 02 1e', 'Concentrar': '40 01 f6 00 0d 00 03 1e', 'Absorver MP': '2d 01 e3 00 0f 00 02 1e',
+    'Meio MP': '2f 01 e5 00 0a 00 03 1e', 'Apressar Final': '8b 01 41 01 01 00 02 1e', 'Imunidade': 'd3 01 89 01 0b 00 03 1e',
+    'Contra Ataque': 'e8 00 9e 00 08 00 02 1e', 'Mão Dupla': 'ef 01 a5 01 07 00 03 1e', 'Pegar': 'f6 00 ac 00 04 00 02 1e',
+}
+CLASS_RS = {'eru': ('Auto-Regen', 'Concentrar'), 'sac': ('Absorver MP', 'Meio MP'), 'vrd': ('Apressar Final', 'Imunidade'),
+            'lar': ('Contra Ataque', 'Mão Dupla'), 'trp': ('Pegar', 'Concentrar'), 'cng': ()}
+
 AP_TIERS = [10, 10, 20, 20, 20, 30, 30, 30, 30]          # AP/10 por posição, na ordem do kit
 # nomes (tabela de nomes; descrição de classe = banco 0x540368, índice nome - 1): entradas sem uso por classe ou item
 NAME_IDX = {'cng': 91, 'eru': 79, 'sac': 81, 'vrd': 82, 'lar': 123, 'trp': 80}

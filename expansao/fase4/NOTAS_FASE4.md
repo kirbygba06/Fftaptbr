@@ -41,6 +41,8 @@ Sábio dos tomos: apoia o grupo inteiro. Comando: **Tomos**. Teme Fogo (x1,5) e 
 | Purificar | Remove status ruins na área. | 12 | 300 | Maça de Guerra |
 | Tomo do Sono | Faz as unidades da área dormirem. | 12 | 300 | Maça Druida |
 | Tomo do Silêncio | Silencia as unidades da área. | 10 | 300 | Maça de Energia |
+| Auto-Regen | reação | - | 300 | Maça Druida |
+| Concentrar | suporte | - | 300 | Báculo Sábio |
 
 ## Sacerdote Mog (Moogle)
 
@@ -56,6 +58,8 @@ O curandeiro dos moogles, kupo! Comando: **Prece Mog**. Teme Trevas (x1,5) e res
 | Mog Égide | Dá Proteção e Barreira a um aliado. | 10 | 300 | Bastão Chama |
 | Mog Reflexo | Dá Reflexo a um aliado. | 8 | 300 | Bastão Thor |
 | Prece | Dá Regen às unidades da área. | 16 | 300 | Bastão Frio |
+| Absorver MP | reação | - | 300 | Bastão Frio |
+| Meio MP | suporte | - | 300 | Bastão Thor |
 
 ## Mago Verde (Viera)
 
@@ -72,6 +76,8 @@ Magia que fortalece aliados e enfraquece. Comando: **Magia Verde**. Teme Vento (
 | Calar | Silencia as unidades da área. | 8 | 300 | Cajado Garnet |
 | Reviver | Revive um aliado com um quarto do HP. | 10 | 300 | Cajado Cura |
 | Proteger | Dá Proteção às unidades da área. | 6 | 300 | Cajado Garnet |
+| Apressar Final | reação | - | 300 | Cajado Bênção |
+| Imunidade | suporte | - | 300 | Cajado Puro |
 
 ## Lâmina Arcana (Viera)
 
@@ -87,6 +93,8 @@ Espada encantada que fere e enfraquece. Comando: **Arte Arcana**. Teme Gelo (x1,
 | Lâmina Inerte | Golpe que impede o alvo de agir. | 6 | 300 | Esmaga Mago |
 | Lâmina Confusa | Golpe que confunde o alvo. | 6 | 300 | Flamberge |
 | Lâmina Rúnica | Golpe que dissipa os bônus do alvo. | 0 | 300 | Flamberge |
+| Contra Ataque | reação | - | 300 | Esmaga Mago |
+| Mão Dupla | suporte | - | 300 | Florete de Prata |
 
 ## Trapaceiro (Bangaa)
 
@@ -102,11 +110,13 @@ Lutador sujo que engana e atrapalha. Comando: **Trapaças**. Teme Água (x1,5) e
 | Saque | Golpe que rouba gil do alvo. | 0 | 300 | Espada Rubra |
 | Truque Sujo | Golpe que confunde o alvo. | 6 | 300 | Striborg |
 | Provocação | Enfurece o alvo (Fúria). | 0 | 300 | Predador |
+| Pegar | reação | - | 300 | Espada Sansão |
+| Concentrar | suporte | - | 300 | Predador |
 
 ## O que você precisa saber
 
 - Requisitos: a classe aparece no Mudar Classe quando a unidade da raça certa tem as habilidades de ação exigidas.
-- As classes novas só têm habilidades de ação. Reação e suporte vêm das outras classes, como de costume.
+- Cada classe nova, menos o Cavaleiro Negro, ensina uma reação e um suporte que já existem em outra raça, mas não na dela.
 - O Cavaleiro Negro tem 6 habilidades (Terror e Golpe Brutal ficaram de fora). O save guarda o AP de no máximo 144 posições por
   unidade, e o Humano já usava 142. As habilidades 3 a 6 do Cavaleiro Negro guardam o AP em posições que nenhuma classe de clã usa.
 - Saves antigos funcionam. Na Fase 3, quem estava numa classe trocada volta à classe original (Ilusionista, Arqueira etc.).

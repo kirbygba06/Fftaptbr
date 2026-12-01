@@ -47,10 +47,13 @@ for c in D.CLASSES:
     for p, s in zip(range(r[j + 0x2E], r[j + 0x2F] + 1), c['kit']):
         a = F2.abil(u16(L + 8 * p + 4))
         P('| %s | %s | %d | %d | %s |' % (s['pt'], s['desc'].replace('\n', ' '), r[a + 4], r[L + 8 * p + 7] * 10, ', '.join(teachers(c['index'], p)) or '-'))
+    p0 = r[j + 0x2E] + len(c['kit'])
+    for p, rs in zip(range(p0, r[j + 0x2F] + 1), D.CLASS_RS[c['key']]):
+        P('| %s | %s | - | %d | %s |' % (rs, 'reação' if r[L + 8 * p + 6] == 2 else 'suporte', r[L + 8 * p + 7] * 10, ', '.join(teachers(c['index'], p)) or '-'))
     P('')
 P('## O que você precisa saber\n')
 P('- Requisitos: a classe aparece no Mudar Classe quando a unidade da raça certa tem as habilidades de ação exigidas.')
-P('- As classes novas só têm habilidades de ação. Reação e suporte vêm das outras classes, como de costume.')
+P('- Cada classe nova, menos o Cavaleiro Negro, ensina uma reação e um suporte que já existem em outra raça, mas não na dela.')
 P('- O Cavaleiro Negro tem 6 habilidades (Terror e Golpe Brutal ficaram de fora). O save guarda o AP de no máximo 144 posições por')
 P('  unidade, e o Humano já usava 142. As habilidades 3 a 6 do Cavaleiro Negro guardam o AP em posições que nenhuma classe de clã usa.')
 P('- Saves antigos funcionam. Na Fase 3, quem estava numa classe trocada volta à classe original (Ilusionista, Arqueira etc.).')
