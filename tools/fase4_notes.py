@@ -3,7 +3,7 @@
 Uso: python3 tools/fase4_notes.py ROM_V5_32MB.gba > expansao/fase4/NOTAS_FASE4.md"""
 import os, sys, struct
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'balance'))
-import fase2 as F2, fase4_design as D, asm_hooks as H
+import fase2 as F2, fase4_design as D, asm_hooks as H, motor as M
 import build_patch as B
 import romdata
 EN_ITEM = {it['idx']: it['name'] for it in romdata.items()}
@@ -51,6 +51,10 @@ for c in D.CLASSES:
     for p, rs in zip(range(p0, r[j + 0x2F] + 1), D.CLASS_RS[c['key']]):
         P('| %s | %s | - | %d | %s |' % (rs, 'reação' if r[L + 8 * p + 6] == 2 else 'suporte', r[L + 8 * p + 7] * 10, ', '.join(teachers(c['index'], p)) or '-'))
     P('')
+P('## Mudanças de motor\n')
+P('- **Encanto dura 2 turnos** (antes 3).')
+P('- **Combo:** o multiplicador do golpe final passa de (10 + 4×JP)/10 para (10 + 2×JP)/10. Com 10 de JP, cai de 5× para 3×.')
+P('')
 P('## O que você precisa saber\n')
 P('- Requisitos: a classe aparece no Mudar Classe quando a unidade da raça certa tem as habilidades de ação exigidas.')
 P('- Cada classe nova, menos o Cavaleiro Negro, ensina uma reação e um suporte que já existem em outra raça, mas não na dela.')

@@ -137,6 +137,8 @@ fase4,posição 85,reação/suporte de Trapaceiro,(vazio),Pegar,ensinada pelo it
 fase4,posição 86,reação/suporte de Trapaceiro,(vazio),Concentrar,ensinada pelo item 64,40 01 f6 00 0d 00 03 1e
 fase4,classe índice 121,Trapaceiro,(vazio),50 00 00 00 02 00 01 0b 00 c7 00 12 00 0b 16 17 4f 00 48 82 24 04 32 30 0a 60 6b 70 05 48 70 04 69 15 0b 68 62 42 4a 4a 05 02 32 21 00 0c 4d 56 1a 00 46 0d,"conjunto 79; posições 77-84; requisito [(12, 2)]",
 fase4,ensino entrada 365,pares,"[(96, 176), (4, 56), (80, 3), (71, 12), (11, 103), (71, 51), (55, 55), (3, 3)]","[(96, 176), (4, 56), (80, 3), (71, 12), (71, 51), (55, 55), (3, 3)]",posição física emprestada a uma posição virtual,
+motor,código 137204,A1,03 21,02 21,Duração de status por tabela: Encanto 2 turnos,
+motor,código 134122,A6,80 00,40 00,Combo: (10 + 2xJP)/10,
 fase4,código 1070000,gancho,,f0 b5 04 46 0d 46 00 f0 21 f8 00 06 00 0e 06 46,1096 bytes,
 fase4,código 106F000,gancho,,74 75 76 77 78 79 00,7 bytes,
 fase4,código CC37C,gancho,,00 4a 10 47 01 00 07 09,8 bytes,

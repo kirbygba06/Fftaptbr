@@ -1,6 +1,6 @@
 # Fase 4: classes novas com ID próprio (v5)
 
-`../FFTA_ptBR_v5_32MB.bps` é o v3 (Fase 2) com 6 classes novas, **sem tirar nenhuma classe do jogo**. Aplica direto na ROM europeia limpa (16 MB, CRC32 `BA5DE047`); o resultado tem CRC32 `46535ED2`. As versões anteriores pediam a base `BB37C277`, que é a ROM limpa com o IPS antigo do slot italiano (`reference/`). Substitui a v4.
+`../FFTA_ptBR_v5_32MB.bps` é o v3 (Fase 2) com 6 classes novas, **sem tirar nenhuma classe do jogo**. Aplica direto na ROM europeia limpa (16 MB, CRC32 `BA5DE047`); o resultado tem CRC32 `B58FB787`. As versões anteriores pediam a base `BB37C277`, que é a ROM limpa com o IPS antigo do slot italiano (`reference/`). Substitui a v4.
 
 A v4 (Fase 3) punha cada classe nova no lugar de uma classe repetida entre raças, e algumas saíam do jogo. A v5 desfaz isso:
 
@@ -47,6 +47,22 @@ Cada classe nova fora do Humano ensina uma reação e um suporte, em 2 posiçõe
 A entrada (nome, descrição, ID, tipo e AP) é copiada inteira de uma raça que já tem a habilidade e só vai para uma raça que ainda não a tem. O jogo reaproveita reação e suporte entre raças, mas nunca repete a mesma habilidade duas vezes na lista de uma raça, e o gerador recusa isso. O Cavaleiro Negro fica sem: o Humano não tem posição livre.
 
 As posições das classes novas fora do Humano agora são calculadas: cada classe começa na primeira posição livre da raça.
+
+## Mecânicas de motor (Fase 4.2, `tools/motor.py`)
+
+São do plano de expansão (D1–D4 entraram na Fase 2; A1–A6 são de motor). Cada uma confere os bytes originais antes de gravar e pode ser desligada em `ATIVAS`.
+
+| # | Mecânica | Como | Verificado |
+|---|---|---|---|
+| A1 | Duração de status por tabela. Por enquanto, só o Encanto: 3 → 2 turnos | Os 15 contadores de duração ficam em `unidade + 0xD8 + (status − 0x13)`. Cada status com duração tem um bloco na rotina que aplica status (`0x08135D60`–`0x08137390`), que grava o contador com `movs r1,#N`. A tabela `DURACAO` troca esse N | No mGBA, numa ROM de teste, com o Cupido posto no lugar do Golpe Sombrio: a aplicação do Encanto chamou `0x08135A4C` com status `0x1D`, e o setter do contador +0xE2 recebeu 2 |
+| A6 | Combo: (10 + 4×JP)/10 → (10 + 2×JP)/10 | `0x08134122`: `lsls r0,r0,#2` → `#1` (1 halfword) | Desmontagem; o simulador não modela Combo |
+
+O simulador com o Encanto mais curto (4 → 3 na escala dele) só mostrou diferenças do tamanho do ruído entre rodadas.
+
+Ainda faltam:
+
+- **A3 (Dragonheart uma vez por batalha):** a reação é o caso 12 do despachante em `0x08132368`. Falta um bit por unidade que valha só durante a batalha: os bytes +0xE8..+0xEF já são todos usados.
+- **A4 (Doublecast custa o dobro de MP), A2 (precisão de status por habilidade) e A5 (ataque em pinça):** ainda não comecei.
 
 ## Ganchos em código (`tools/asm_hooks.py`)
 

@@ -8,7 +8,7 @@ Roda como `extra` de fase2.apply (mesma infraestrutura de nomes e descrições d
   - requisito novo; ganchos em código (asm_hooks)"""
 import os, sys, struct
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'balance'))
-import fase2 as F2, fase3 as F3, asm_hooks as H
+import fase2 as F2, fase3 as F3, asm_hooks as H, motor as M
 import fase4_design as D
 import fase2_design as D2
 
@@ -171,6 +171,7 @@ def build(r, rows, names, descs):
             for k, (ci, p) in enumerate(keep): r[a + 2 + 2 * k] = ci; r[a + 3 + 2 * k] = p
             rows.append(dict(modulo='fase4', alvo='ensino entrada %d' % e, campo='pares', antes=str(pairs), depois=str(keep),
                              nota='posição física emprestada a uma posição virtual'))
+    M.apply(r, rows)                                          # mecânicas de motor (Fase 4.2)
     patches, info = H.build(F2.JOB, F2.REQ_NEW, F2.RACE_PTRS, [c['index'] for c in D.CLASSES])
     for a, b in patches.items():
         r[a:a + len(b)] = b

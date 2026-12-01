@@ -55,4 +55,6 @@ if LABEL == 'f4':
 
 if __name__ == '__main__':
     seed = int(sys.argv[2]) if len(sys.argv) > 2 else 101
-    E13.R.run_team_n('f4_' + LABEL, E13.spec(), {'25': 12000, '10': 4000, '45': 6000}, seed=seed)
+    sp = E13.spec()
+    if LABEL == 'f4': sp = dict(sp, dur={**(sp.get('dur') or {}), 'Charm': 3})   # A1: Encanto 3 -> 2 turnos no jogo (4 -> 3 no simulador)
+    E13.R.run_team_n('f4_' + LABEL, sp, {'25': 12000, '10': 4000, '45': 6000}, seed=seed)
