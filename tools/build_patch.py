@@ -333,6 +333,9 @@ CLASSES.update(SAFE)
 if os.environ.get('FFTA_F3'):     # Fase 3: nomes das classes novas (gerado por tools/make_fase3.py)
     from f3_text import NAMES as _F3N
     CLASSES.update(_F3N)
+if os.environ.get('FFTA_F4'):     # Fase 4: nomes das classes com ID próprio (gerado por tools/make_fase4.py)
+    from f4_text import NAMES as _F4N
+    CLASSES.update(_F4N)
 
 
 # ---------- IPS ----------

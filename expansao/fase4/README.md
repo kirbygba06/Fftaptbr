@@ -1,0 +1,119 @@
+# Fase 4: classes novas com ID próprio (v5)
+
+`../FFTA_ptBR_v5_32MB.bps` é o v3 (Fase 2) com 6 classes novas, **sem tirar nenhuma classe do jogo**. Aplica na mesma ROM limpa (EU, 16 MB, CRC32 `BB37C277`); o resultado tem CRC32 `FE0A39ED`. Substitui a v4.
+
+A v4 (Fase 3) punha cada classe nova no lugar de uma classe repetida entre raças, e algumas saíam do jogo. A v5 desfaz isso:
+
+- o Ilusionista (Humano e Nu Mou), a Maga Branca e a Arqueira da Viera e o Mago Temporal do Moogle voltam como no original;
+- a Atiradora volta a exigir habilidades de Arqueira;
+- as classes novas ganham IDs próprios (índices 116 a 121 na tabela de classes), com ganchos em código (ASM).
+
+Arquivos:
+- Para o jogador: `NOTAS_FASE4.md`.
+- Mudanças byte a byte: `mudancas.csv`.
+- Simulador: `simulador.md`.
+
+| Classe | Raça | Requisito | Habilidades |
+|---|---|---|---|
+| Cavaleiro Negro | Humano | Soldado x2 + Mago Negro x2 | 6 |
+| Erudito | Nu Mou | Mago Branco x3 + Mago Negro x3 | 9 |
+| Sacerdote Mog | Moogle | Animista x2 | 8 |
+| Mago Verde | Viera | nenhum | 9 |
+| Lâmina Arcana | Viera | Esgrimista x2 | 8 |
+| Trapaceiro (novo) | Bangaa | Guerreiro x2 | 8 |
+
+## Como uma classe nova entra
+
+| O quê | Onde |
+|---|---|
+| Registro da classe | índice novo (116+) na tabela de classes movida (`0x1008000`): cópia da classe base, com nome, paleta, atributos, equipamento, afinidade, conjunto e requisito próprios |
+| Habilidades | posições novas no fim da lista da raça, com IDs de habilidade novos |
+| Itens que ensinam | um par (classe, posição) acrescentado na entrada de ensino de uma arma que a classe usa e que esteja à venda. As habilidades vão da arma mais barata à mais cara, e o mesmo item não se repete na classe |
+| Conjunto de comando | entrada nova na tabela de conjuntos movida (Fase 3), com nome num índice de menu abaixo de 256 |
+| Nome e descrição | tabela de nomes (91, 79, 81, 82, 123, 80) e banco `0x540368`, via tradução (`FFTA_F4`) |
+
+## Ganchos em código (`tools/asm_hooks.py`)
+
+O jogo fixa as classes por raça em faixas de índice (2–12, 13–19, 20–27, 28–35, 36–43). Os ganchos ensinam o jogo a enxergar os índices novos:
+
+| Gancho | Onde | O que faz |
+|---|---|---|
+| H1 | entrada de `0x080CC37C` (lista do Mudar Classe) | roda a função original e acrescenta as classes novas da raça cujo requisito a unidade cumpre, com o bit `0x80` ("pode escolher") |
+| H2 | `0x080CCA58` (conjunto → classe) | se o conjunto não está na faixa da raça, procura nas classes novas |
+| P1 | `0x080CCE82` | a busca posição → classe vai até o índice `0x7F` (antes `0x73`) |
+| P2 | `0x080CC8C4` e `0x080CC92E` | a lista de conjuntos secundários percorre as posições até 147. Antes parava no tamanho da lista da raça gravado na unidade quando ela entrou no clã |
+| AP | 25 pontos do código | posições virtuais (abaixo) |
+
+### Posições virtuais (o limite do save)
+
+Cada unidade guarda 1 byte de AP por posição da lista da raça, em `+0x40..+0xCF` do registro (posições 0 a 143). De `+0xD0` em diante ficam outros campos:
+
+- `+0xD0`: um campo de batalha;
+- `+0xD8..+0xE6`: contadores de status, com leitura e gravação próprias no código;
+- `+0xE8..+0xEF`: bits de status;
+- `+0xF1..+0xF6`: estatísticas da unidade.
+
+A lista do Humano já ocupa as posições 1 a 141, e não há byte livre no registro nem na parte da RAM que vai para o save. As posições 144 a 147 são, então, **virtuais**:
+
+- a lista da raça tem as entradas, com custo de AP e habilidade;
+- os itens ensinam a posição virtual;
+- o AP fica guardado numa posição física que nenhuma classe de clã usa:
+
+| Virtual | Física | Por que está livre |
+|---|---|---|
+| 144 | 0 | buraco de todas as listas (custo 0, nunca ganha AP) |
+| 145 | 103 | entrada inativa na faixa do Mago Azul |
+| 146 | 104 | entrada inativa na faixa do Mago Azul |
+| 147 | 141 | classe 77 ("Oficial"), só de NPC; nenhum item ensina |
+
+Todo ponto do código que monta o endereço `unidade + 0x40 + posição` (25 lugares, achados por varredura do código e confirmados no emulador) virou um `BL` para um stub. O stub troca a posição virtual pela física e repete as instruções originais. Detalhes:
+
+- O `BL` do Thumb-1 só alcança ±4 MB e a área nova fica a 16 MB. Por isso os 25 pontos fazem `BL` para um veneer de 16 bytes em `0x370D68`, um trecho de 256 bytes de `0xFF` sem nenhuma referência. O veneer salta para um despachante, que acha o stub de cada ponto pelo endereço de retorno.
+- O teste "tem AP em alguma posição da faixa" (`0x080801E8`) ignora as físicas 103, 104 e 141. Sem isso, um Mago Azul que já foi Cavaleiro Negro poderia ver o comando de Magia Azul aceso sem ter magia nenhuma.
+- O par de ensino que dava AP à posição 103 (entrada 365, classe 11) saiu: era de uma entrada inativa.
+- Ficaram de fora 2 pontos com posição fixa, sempre abaixo de 144: `0x080CDC86` e `0x080D1096`.
+
+O Cavaleiro Negro tem 6 habilidades: 142 e 143 físicas e 144 a 147 virtuais. Terror e Golpe Brutal ficaram de fora. As outras raças têm de 51 a 69 posições livres e não precisam disso.
+
+## Como foi verificado no mGBA
+
+Usei uma ROM só de teste, com os requisitos das classes novas zerados, e o save do jogador.
+
+1. **Mudar Classe:** as classes novas aparecem por raça, e as originais estão de volta (Ilusionista, Arqueira etc.). A troca para a classe nova funciona: o x só é aceito com o bit `0x80`.
+2. **Loja:** o Info mostra as habilidades novas.
+3. **Batalha, Cavaleiro Negro com a Barong:**
+    - o menu Ação mostra "Trevas", com a ajuda certa;
+    - a lista mostra só o Golpe Sombrio.
+    - Antes da correção das posições virtuais, aparecia também a Aura Negra: a posição 144 caía no campo `+0xD0`, que vale 1000 em batalha.
+4. **Posições virtuais:** gravei na RAM as físicas 0 e 141 como dominadas e a 103 com AP parcial.
+    - A lista de batalha mostrou Golpe Sombrio, Aura Negra (144 → 0) e Muralha Negra (147 → 141).
+    - A Lâmina Maldita (145 → 103), ainda sem o AP necessário, ficou de fora, como deve.
+5. **Conjuntos secundários:** a lista do "Escolher Habil." continua certa com o laço até 147.
+6. **Requisito real (ROM do BPS, save do jogo zerado):** o Caines (Nu Mou, Mago Branco x7 e Mago Negro x5) vê o Erudito e também o Ilusionista. O Marche, sem nenhuma habilidade de Mago Negro, não vê o Cavaleiro Negro, como deve.
+7. **Testes no unicorn** (a CPU executa o código da própria ROM):
+    - `tools/emu/testes_fase4/stubs_unicorn.py` compara cada um dos 25 stubs com as instruções originais rodando com a posição já física, em 10 posições por ponto, de 1 a 150: 0 falhas. Os registros r4–r12 e o sp ficam intactos.
+    - A função do jogo que marca uma habilidade como aprendida (`0x080D0F98`) gravou a 146 no byte 104 e a 147 no byte 141. A função que testa "aprendida" (`0x080D0FB4`) leu de volta as posições virtuais.
+8. **Bateria de regressão (v4 contra v5):** aprovada.
+    - Menus: 0 a 308 px.
+    - Batalha: 567 px no 75º percentil.
+    - As diferenças vêm das classes que a v4 trocava. Na v5 a Jeanne volta a ser Arqueira, por exemplo.
+
+## Simulador
+
+Veja `simulador.md`.
+
+## O que falta
+
+- **Ganho de AP no fim da batalha** para as posições virtuais: o stub desse ponto (`0x0804AF20`) passou no teste diferencial, mas ainda não terminei uma batalha com o Cavaleiro Negro para ver o AP subir no jogo.
+- **Reação e suporte das classes novas:** elas só têm habilidades de ação. O simulador aponta isso como a causa provável do Mago Verde fraco (veja `simulador.md`).
+- **Saves com AP antigo na posição 103:** quem tinha AP nela (só pelo item da entrada de ensino 365, numa unidade da classe 11) começa a Lâmina Maldita do Cavaleiro Negro com esse AP.
+- **Etiqueta de classe** ao lado das habilidades novas no Info da loja: mostra "EXPERT". É gráfico.
+- **Mecânicas novas em ASM** (fila do plano A da Fase 4): começam depois desta correção.
+
+## Como gerar de novo
+```
+python3 tools/make_fase4.py ROM_LIMPA.gba --rom saida_v5.gba
+python3 tools/fase4_notes.py saida_v5.gba > expansao/fase4/NOTAS_FASE4.md
+cd balance && python3 exp15_fase4.py base && python3 exp15_fase4.py f4 && python3 rep_fase4.py exp3_team_f4_base.json exp3_team_f4_f4.json ../expansao/fase4/simulador.md
+python3 tools/emu/battery.py ROM_V4.gba saida_v5.gba
+```

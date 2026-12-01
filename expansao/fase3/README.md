@@ -1,5 +1,7 @@
 # Fase 3: classes novas (v4)
 
+> **Substituída pela v5 (`../fase4/README.md`).** Na v5 nenhuma classe sai do jogo: as classes novas ganham IDs próprios.
+
 `../FFTA_ptBR_v4_32MB.bps` é o v3 (Fase 2) com 4 classes novas: Cavaleiro Negro, Sacerdote Mog, Mago Verde e Lâmina Arcana. Aplica na mesma ROM limpa (EU, 16 MB, CRC32 `BB37C277`); o resultado tem CRC32 `7533AD9F`.
 
 `../FFTA_ptBR_v4_32MB_com_erudito.bps` traz também o Erudito (Nu Mou), com resultado de CRC32 `B682C710`. Ele ocupa a vaga do Ilusionista Nu Mou, e então o Ilusionista sai do jogo. O plano aprovado na Fase 1 dizia que o Ilusionista continuaria no Nu Mou, mas o mesmo plano pôs o Erudito nessa vaga, uma contradição minha. Por isso o padrão é sem o Erudito, e a escolha é sua.

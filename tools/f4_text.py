@@ -1,0 +1,5 @@
+# -*- coding: utf-8 -*-
+"""Gerado por tools/make_fase4.py a partir de balance/fase4_design.py: nomes das classes novas (tabela de nomes)
+e descrições de classe (banco 0x540368, índice = nome - 1). Usado pela tradução com FFTA_F4=1."""
+NAMES = {91: 'Cav. Negro', 79: 'Erudito', 81: 'Sacerdote Mog', 82: 'Mago Verde', 123: 'Lâmina Arcana', 80: 'Trapaceiro'}
+CDESC = {90: '[CNG]Cavaleiro que troca a\nprópria vida por poder.\x0cRequisitos:\nHab. A de Soldado x2\nHab. A de Mago Negro x2', 78: '[ERU]Sábio dos tomos: apoia\no grupo inteiro.\x0cRequisitos:\nHab. A de Mago Branco x3\nHab. A de Mago Negro x3', 80: '[SAC]O curandeiro dos\nmoogles, kupo!\x0cRequisito:\nHab. A de Animista x2', 81: '[VRD]Magia que fortalece\naliados e enfraquece.', 122: '[LAR]Espada encantada que\nfere e enfraquece.\x0cRequisito:\nHab. A de Esgrimista x2', 79: '[TRP]Lutador sujo que\nengana e atrapalha.\x0cRequisito:\nHab. A de Guerreiro x2', 38: '[PAL]Repele ataques e\najuda aliados.\x0cRequisito:\nHab. A de Soldado x1', 10: '[DEF]Elite bangaa.\nTreinada para defesa.\x0cRequisito:\nHab. A de Guerreiro x1'}

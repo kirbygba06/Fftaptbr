@@ -147,6 +147,9 @@ def build(rom, code01):
     if os.environ.get('FFTA_F3'):   # Fase 3: descrições das classes novas e requisitos corrigidos (gerado por tools/make_fase3.py)
         from f3_text import CDESC as _F3D
         MISC[0x540368] = {**MISC[0x540368], **_F3D}
+    if os.environ.get('FFTA_F4'):   # Fase 4: descrições das classes com ID próprio (gerado por tools/make_fase4.py)
+        from f4_text import CDESC as _F4D
+        MISC[0x540368] = {**MISC[0x540368], **_F4D}
     for bk, tb in MISC.items():
         plan[bk] = auto_effects(rom, code01, bk, table=tb)
         assert len(plan[bk]) == len(tb), '%X: %s' % (bk, sorted(set(tb) - set(plan[bk])))
