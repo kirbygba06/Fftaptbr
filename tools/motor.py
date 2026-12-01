@@ -12,12 +12,11 @@ Os ganchos maiores (com código novo) ficam em tools/asm_hooks.py; aqui ficam as
       alvo já tem Auto-Vida?") e só dispara se não tiver. O BL em 0x08132606 passa a ir a um stub (via veneer/despachante de
       asm_hooks): se a unidade está na tabela USED (16 ponteiros em EWRAM 0x0203FFC0, área que fica zerada), responde "já tem";
       senão, e só quando a chamada vem da execução do golpe (o retorno de 0x081326CC salvo na pilha, a 0x44 do sp do stub, é
-      0x080A838B; a previsão de acerto chama pelo 0x081327A7), anota a unidade. O reset de status de cada unidade no início da
-      batalha (0x0809A9B4) tira a unidade da tabela, no gancho em 0x0809AB8C (pop {r4}; pop {r0}).
+      0x080A838B; a previsão de acerto chama pelo 0x081327A7), anota a unidade. O início de cada
+      batalha zera a tabela: gancho em 0x081291FA, logo depois do push da rotina que cria os inimigos da batalha (0x081291F8,
+      chamada uma vez na preparação; no mGBA, 1 chamada da entrada na missão até dois turnos depois). Antes tentei o reset de
+      status 0x0809A9B4, mas ele roda no KO e o Dragonheart voltaria a valer a cada morte.
       Limite: a tabela fica na RAM e não vai para o save; ao retomar uma batalha suspensa, o Dragonheart volta a valer.
-      DESLIGADA: 0x0809A9B4 não roda no início da batalha. Ele limpa os status no KO e em cópias de registro (chamado por
-      0x0809D2C4, 0x080A18F8 e 0x08136710), então o Dragonheart voltaria a valer a cada morte. 0x080A2F68 e 0x080A18F8 também
-      rodam durante os turnos. Falta achar a rotina que monta a batalha (só uma vez) para zerar a tabela ali.
       A lógica passa no teste tools/emu/testes_fase4/a3_unicorn.py.
   A6  multiplicador do Combo: (10 + 4*JP)/10 -> (10 + 2*JP)/10
       0x08134122 lsls r0,r0,#2 -> lsls r0,r0,#1 (o JP do executor vem de 0x080CB7FC(unidade, 0x26))"""
@@ -77,26 +76,22 @@ a3_done:
 a3_call:
     bx r3
 '''),
-    (0x0809AB8C, bytes.fromhex('10bc01bc'), f'''
+    (0x081291FA, bytes.fromhex('0004000c'), f'''
+    lsls r0, r0, #16
+    lsrs r0, r0, #16
     ldr r1, =0x{USED:08x}
-    movs r2, #16
-    movs r0, #0
+    movs r2, #0
+    movs r3, #16
 a3r_loop:
-    ldr r3, [r1]
-    cmp r3, r4
-    bne a3r_next
-    str r0, [r1]
-a3r_next:
+    str r2, [r1]
     adds r1, #4
-    subs r2, #1
+    subs r3, #1
     bne a3r_loop
-    pop {{r4}}
-    pop {{r0}}
     bx lr
 '''),
 ]
 MECANICAS['A3'] = dict(nome='Dragonheart uma vez por batalha', patches=[], custom=A3_SITES)
-ATIVAS = ['A1', 'A6']             # A3 pronta mas desligada: falta um ponto de "início de batalha" para zerar a tabela
+ATIVAS = ['A1', 'A3', 'A6']
 
 
 def custom_sites(r, ativas=None):

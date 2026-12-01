@@ -1,6 +1,6 @@
 # Fase 4: classes novas com ID próprio (v5)
 
-`../FFTA_ptBR_v5_32MB.bps` é o v3 (Fase 2) com 6 classes novas, **sem tirar nenhuma classe do jogo**. Aplica direto na ROM europeia limpa (16 MB, CRC32 `BA5DE047`); o resultado tem CRC32 `B58FB787`. As versões anteriores pediam a base `BB37C277`, que é a ROM limpa com o IPS antigo do slot italiano (`reference/`). Substitui a v4.
+`../FFTA_ptBR_v5_32MB.bps` é o v3 (Fase 2) com 6 classes novas, **sem tirar nenhuma classe do jogo**. Aplica direto na ROM europeia limpa (16 MB, CRC32 `BA5DE047`); o resultado tem CRC32 `50FAB54A`. As versões anteriores pediam a base `BB37C277`, que é a ROM limpa com o IPS antigo do slot italiano (`reference/`). Substitui a v4.
 
 A v4 (Fase 3) punha cada classe nova no lugar de uma classe repetida entre raças, e algumas saíam do jogo. A v5 desfaz isso:
 
@@ -55,15 +55,14 @@ São do plano de expansão (D1–D4 entraram na Fase 2; A1–A6 são de motor). 
 | # | Mecânica | Como | Verificado |
 |---|---|---|---|
 | A1 | Duração de status por tabela. Por enquanto, só o Encanto: 3 → 2 turnos | Os 15 contadores de duração ficam em `unidade + 0xD8 + (status − 0x13)`. Cada status com duração tem um bloco na rotina que aplica status (`0x08135D60`–`0x08137390`), que grava o contador com `movs r1,#N`. A tabela `DURACAO` troca esse N | No mGBA, numa ROM de teste, com o Cupido posto no lugar do Golpe Sombrio: a aplicação do Encanto chamou `0x08135A4C` com status `0x1D`, e o setter do contador +0xE2 recebeu 2 |
+| A3 | Dragonheart uma vez por batalha | O caso 12 do despachante de reações pergunta "o alvo já tem Auto-Vida?" (`0x08132606`). O gancho consulta uma tabela de unidades que já usaram, em EWRAM `0x0203FFC0`, área que fica zerada. Só anota a unidade quando o golpe é executado: a tela de previsão de acerto faz a mesma pergunta, e a diferença está no endereço de retorno salvo na pilha. A tabela é zerada na rotina que cria os inimigos da batalha (`0x081291F8`, gancho em `0x081291FA`), que roda uma vez por batalha. O reset de status (`0x0809A9B4`) não serve: ele roda no KO, e o Dragonheart voltaria a valer a cada morte | Lógica: `tools/emu/testes_fase4/a3_unicorn.py`, 10 casos, todos passam. No mGBA: lixo escrito na tabela, e a entrada na batalha a zerou (o gancho rodou 1 vez). Bateria v4 contra v5 aprovada (batalha com 284 px) |
 | A6 | Combo: (10 + 4×JP)/10 → (10 + 2×JP)/10 | `0x08134122`: `lsls r0,r0,#2` → `#1` (1 halfword) | Desmontagem; o simulador não modela Combo |
 
 O simulador com o Encanto mais curto (4 → 3 na escala dele) só mostrou diferenças do tamanho do ruído entre rodadas.
 
 Ainda faltam:
 
-- **A3 (Dragonheart uma vez por batalha): pronta, mas desligada.**
-    - O que funciona: o gancho na pergunta "já tem Auto-Vida?" do caso 12 (`0x08132606`) consulta uma tabela de unidades que já usaram, em EWRAM `0x0203FFC0` (área que fica zerada). Só anota a unidade quando o golpe é executado de verdade: a tela de previsão de acerto também faz essa pergunta, e a diferença está no endereço de retorno salvo na pilha. A lógica passa em `tools/emu/testes_fase4/a3_unicorn.py`.
-    - O que falta: um ponto que rode uma vez só, no início da batalha, para zerar a tabela. O reset de status (`0x0809A9B4`) roda no KO, e com ele o Dragonheart voltaria a valer a cada morte, quase como no original. As rotinas de cópia de unidade (`0x080A2F68`, `0x080A18F8`) rodam também durante os turnos.
+- **A3 no jogo:** um teste com a mesma unidade levando dois golpes. A tabela fica só na RAM: ao retomar uma batalha suspensa, o Dragonheart volta a valer.
 - **A4 (Doublecast custa o dobro de MP), A2 (precisão de status por habilidade) e A5 (ataque em pinça):** ainda não comecei.
 
 ## Ganchos em código (`tools/asm_hooks.py`)

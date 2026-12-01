@@ -53,6 +53,7 @@ for c in D.CLASSES:
     P('')
 P('## Mudanças de motor\n')
 P('- **Encanto dura 2 turnos** (antes 3).')
+P('- **Dragonheart (Coração de Dragão) vale uma vez por batalha.** Depois de dar Auto-Vida uma vez, não dispara de novo até a próxima batalha (ao retomar uma batalha suspensa, volta a valer).')
 P('- **Combo:** o multiplicador do golpe final passa de (10 + 4×JP)/10 para (10 + 2×JP)/10. Com 10 de JP, cai de 5× para 3×.')
 P('')
 P('## O que você precisa saber\n')

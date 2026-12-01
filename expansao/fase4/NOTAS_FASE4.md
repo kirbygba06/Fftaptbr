@@ -116,6 +116,7 @@ Lutador sujo que engana e atrapalha. Comando: **Trapaças**. Teme Água (x1,5) e
 ## Mudanças de motor
 
 - **Encanto dura 2 turnos** (antes 3).
+- **Dragonheart (Coração de Dragão) vale uma vez por batalha.** Depois de dar Auto-Vida uma vez, não dispara de novo até a próxima batalha (ao retomar uma batalha suspensa, volta a valer).
 - **Combo:** o multiplicador do golpe final passa de (10 + 4×JP)/10 para (10 + 2×JP)/10. Com 10 de JP, cai de 5× para 3×.
 
 ## O que você precisa saber
